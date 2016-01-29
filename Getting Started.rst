@@ -4,5 +4,5 @@
 Getting Started
 ***************
 
-* `Rest SDK - an overview <Rest Overview.rst>`_
-* `Installing Rest SDK <Installing Rest SDK.rst>`_
+* `Rest SDK - an overview <Rest Overview>`_
+* `Installing Rest SDK <Installing Rest Sdk>`_
