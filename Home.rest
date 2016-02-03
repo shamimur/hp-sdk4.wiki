@@ -9,6 +9,7 @@ Welcome to REST SDK's documentation!
   * `Rest SDK - an overview <wiki/Rest-Overview>`_
   * `Installing Rest SDK <wiki/Installing-Rest-Sdk>`_
 
+* `Downloading the Code <wiki/Downloading-the-Code>`_
 * `Tutorials <wiki/Tutorials>`_
 * `Users Guide <wiki/Users-Guide>`_
 * `Reference Guide <wiki/Reference-Guide>`_
