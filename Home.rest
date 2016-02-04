@@ -13,3 +13,19 @@ Documentation
 * `Writing the First Test <wiki/Writing-the-First-Test>`_
 * `Running the First Test <wiki/Running-the-First-Test>`_
 * `Quick Start <wiki/Quick-Start>`_
+
+Mailing list
+-------------
+
+Join the mailing list to discuss and get support from the community and team.
+
+Get in touch with the team
+--------------------------
+
+If you have further questions, please contact the team:
+
+
+Contributors
+-------------
+
+Contributors are listed here.
