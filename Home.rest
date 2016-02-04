@@ -1,7 +1,7 @@
 Rest SDK Acceptance Testing Framework
 =====================================
 
-Rest SDK is a Behaviour-Driven-Development-style tool written in Python that aims to make it easier to write automated acceptance tests. It improves the readability of those tests by using a structured natural language – and a simple mechanism to extend this language – so that both developers and customers can collaborate and understand what the tests do. Go to the “overview” section for more details.
+Rest SDK is a Behaviour-Driven-Development-style tool written in Python that aims to make it easier to write automated acceptance tests. It improves the readability of those tests by using a structured natural language – and a simple mechanism to extend this language – so that both developers and customers can collaborate and understand what the tests do. Go to the `overview <wiki/Overview>`_ section for more details.
 
 
 Documentation
