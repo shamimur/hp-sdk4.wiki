@@ -1,1 +1,2 @@
-h2. Installing from PyPI (easiest way
+Installing from PyPI (easiest way)
+==================================
