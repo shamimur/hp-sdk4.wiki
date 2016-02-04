@@ -4,12 +4,9 @@
 Welcome to REST SDK's documentation!
 ************************************
 
-* `Getting Started <wiki/Getting-Started>`_
-
-  * `Rest SDK - an overview <wiki/Rest-Overview>`_
-  * `Installing Rest SDK <wiki/Installing-Rest-Sdk>`_
-
+* `Overview <wiki/Overview>`_
+* `Installation Guide <wiki/Installation-Guide>`_
 * `Downloading the Code <wiki/Downloading-the-Code>`_
-* `Tutorials <wiki/Tutorials>`_
-* `Users Guide <wiki/Users-Guide>`_
-* `Reference Guide <wiki/Reference-Guide>`_
+* `Writing the First Test <wiki/Writing-the-First-Test>`_
+* `Running the First Test <wiki/Running-the-First-Test>`_
+* `Quick Start <wiki/Quick-Start>`_
