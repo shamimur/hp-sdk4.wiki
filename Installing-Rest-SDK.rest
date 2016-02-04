@@ -1,5 +1,0 @@
-
-
-
-Installing Rest SDK
-*******************
