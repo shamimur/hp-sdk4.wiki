@@ -1,8 +1,9 @@
-
+Rest SDK Acceptance Testing Framework
+=====================================
 
 
 Welcome to REST SDK's documentation!
-************************************
+------------------------------------
 
 * `Overview <wiki/Overview>`_
 * `Installation Guide <wiki/Installation-Guide>`_
