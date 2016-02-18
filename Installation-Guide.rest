@@ -1,4 +1,3 @@
-Installing from PyPI (easiest way)
+Installing Python 2.7.x
 ----------------------------------
 
-<pre><code>$ sudo easy_install pyccuracy</code></pre>
