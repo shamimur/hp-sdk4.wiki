@@ -1,6 +1,16 @@
 Installing Python 2.7.x
 ----------------------------------
 
-.. code-block:: 
+Requirements
+============
 
-char s[] = "You can also say 'python', 'ruby', ..., or 'guess'!";
+Install requirements:
+
+::
+
+    pip install sphinx
+    pip install sphinxcontrib-restbuilder
+
+Check out the wiki repository and make a symlink to it:
+
+::
