@@ -1,2 +1,4 @@
 Installing from PyPI (easiest way)
 ----------------------------------
+
+<pre><code>$ sudo easy_install pyccuracy</code></pre>
