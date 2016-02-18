@@ -36,13 +36,13 @@ To check which version of Python is installed , from command prompt run
 
 ::
 
-Inorder to install python from command line, first download the Python by running the following:
+In order to install Python from command line, first download the Python by running the following:
 
 ::
 
-wget --no-check-certificate https://www.python.org/ftp/python/2.7.11/Python-2.7.11.tgz
-tar -xzf Python-2.7.11.tgz  
-cd Python-2.7.11
+   wget --no-check-certificate https://www.python.org/ftp/python/2.7.11/Python-2.7.11.tgz
+   tar -xzf Python-2.7.11.tgz  
+   cd Python-2.7.11
 
 ::
 
