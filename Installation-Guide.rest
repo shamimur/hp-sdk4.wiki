@@ -13,7 +13,7 @@ Assuming that Python is installed at *C:\\Python27\\*, add the following to **PA
 
 ::
   
-  *C:\\Python27\\;C:\\Python27\\Scripts\\*
+  C:\Python27\;C:\Python27\Scripts\
 
 ::
 
