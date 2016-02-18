@@ -1,8 +1,10 @@
 Installing Python 2.7.x
 ----------------------------------
 
-Requirements
+On Windows
 ============
+
+First download the latest version of Python2.7.x from .. _Link: https://www.python.org/downloads/
 
 Install requirements:
 
