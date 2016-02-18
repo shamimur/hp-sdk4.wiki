@@ -2,3 +2,5 @@ Installing Python 2.7.x
 ----------------------------------
 
 .. code-block:: 
+
+char s[] = "You can also say 'python', 'ruby', ..., or 'guess'!";
