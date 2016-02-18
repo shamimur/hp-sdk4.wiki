@@ -31,7 +31,9 @@ The latest versions of CentOS, Fedora, Redhat Enterprise (RHEL) and Ubuntu came 
 To check which version of Python is installed , from command prompt run
 
 ::
+
   $ python --version
+
 ::
 
 First download the latest version of Python2.7.x from  https://www.python.org/downloads/windows/.                        
