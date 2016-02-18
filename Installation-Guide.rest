@@ -11,6 +11,11 @@ By default, Python is installed to a directory with the version number embedded,
 
 Assuming that Python is installed at *C:\\Python27\\*, add the following to **PATH** .
 
+::
+  
+  *C:\\Python27\\;C:\\Python27\\Scripts\\*
+
+::
 
 Install requirements:
 
