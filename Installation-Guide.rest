@@ -36,6 +36,16 @@ To check which version of Python is installed , from command prompt run
 
 ::
 
+Inorder to install python from command line, first download the Python by running the following:
+
+::
+
+wget --no-check-certificate https://www.python.org/ftp/python/2.7.11/Python-2.7.11.tgz
+tar -xzf Python-2.7.11.tgz  
+cd Python-2.7.11
+
+::
+
 First download the latest version of Python2.7.x from  https://www.python.org/downloads/windows/.                        
 The Windows version is provided as an MSI package. Double click the downloaded file, MSI package format allows Windows Administrators to automate installation with their standard tools.
 
