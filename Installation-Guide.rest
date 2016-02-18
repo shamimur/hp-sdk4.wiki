@@ -28,7 +28,7 @@ On Linux
 ============
 
 The latest versions of CentOS, Fedora, Redhat Enterprise (RHEL) and Ubuntu came with Python 2.7 out of the box.
-To check which version of Python is installed , from command prompt run:
+To check which version of Python is installed , from command prompt run
 
 ::
   $ python --version
