@@ -1,4 +1,4 @@
 Installing Python 2.7.x
 ----------------------------------
 
-.. code-block:: c
+.. code-block:: 
