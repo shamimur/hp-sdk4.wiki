@@ -71,6 +71,6 @@ Execute the following commands in order to install hp-sdk.
 
 ::
 
-  
+A successful installation will display that python-proliant-sdk-x.x.x and the dependencies have been successfully installed.  
 
 
