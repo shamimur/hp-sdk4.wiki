@@ -59,3 +59,18 @@ Installing HP-SDK
 ----------------------------------
 First download the hp-sdk.zip file from the github  by following  `Downloading the Code <Downloading-the-Code>`_ section.
 
+Next unzip hp-sdk.zip file to hp-sdk directory and from the command prompt go to the directory.
+
+Execute the following commands in order to install hp-sdk.
+
+::
+
+  python setup.py sdist --formats=zip
+  cd dist
+  pip install --upgrade python-proliant-sdk-0.0.1.zip
+
+::
+
+  
+
+
