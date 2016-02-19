@@ -1,2 +1,8 @@
 Downloading from GitHub
 =======================
+
+
+We always push every single release to github.com in two formats: tar of the generated PyPI package and a tag in the git repository, so you can download using git.
+
+All you have to do is go to "HP-SDK's Download Page":http://github.com/hp/hp-sdk/downloads.
+
