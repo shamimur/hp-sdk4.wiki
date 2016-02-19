@@ -61,7 +61,7 @@ First download the hp-sdk.zip file from the github  by following  `Downloading t
 
 Next unzip hp-sdk.zip file to hp-sdk directory and from the command prompt go to the directory.
 
-Execute the following commands in order to install hp-sdk.
+Execute the following commands in order to install hp-sdk (assuming the version is 0.0.1).
 
 ::
 
