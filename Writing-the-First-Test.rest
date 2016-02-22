@@ -8,7 +8,7 @@ The very first thing that needs to be done for a restful request is to create a 
 Create a Rest Object
 ---------------------
 
-The example files mentioned above create a rest object by calling the **create_object()** method with parameters (ip address, user name and password  of iLO of the target HP Proliant server).
+The example files mentioned above create a rest object by calling the **create_object()** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
 
 ::
 
