@@ -18,11 +18,6 @@ The example files mentioned above create a rest object by calling the **create_o
 
 The create_object() method calls the rest_client method (provided by API) which  creates  an instance of rest object. 
 
-.. literalinclude:: example.py
-:lines: 10-20
-:emphasize-lines: 15,16
-.. module:: httplib
-.. class:: Request
 
 ::
 
