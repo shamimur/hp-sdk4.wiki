@@ -12,7 +12,7 @@ The example files mentioned above create a rest object by calling the **create_o
 
 ::
 
-REST_OBJ = create_object(ILO_HOST, ILO_ACCOUNT, ILO_PASSWORD)
+   REST_OBJ = create_object(ILO_HOST, ILO_ACCOUNT, ILO_PASSWORD)
 
 ::
 
