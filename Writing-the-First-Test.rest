@@ -29,7 +29,7 @@ The create_object() method calls the rest_client method (provided by API) which 
 
 ::
 
-The **rest_client()** method returns an instance of the Restful client and takes as parameters iLO hostname/ ip address, username, password, default rest prefix ('/rest/v1'), system bios password (default None), session key, and boolean is_redfish(default false).
+The **rest_client()** method returns an instance of the Restful client and takes as parameters iLO hostname/ ip address, user name, password, default rest prefix ('/rest/v1'), system bios password (default None), session key, and boolean is_redfish(default false).
 
 
 
