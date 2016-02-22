@@ -10,7 +10,7 @@ Create a Rest Object
 
 The example files mentioned above create a rest object by calling the **create_object()** method with parameters (ip address, user name and password  of iLO(Integrated Lights Out) of the target HP Proliant server).
 
-::
+::.
 
    REST_OBJ = create_object(ILO_HOST, ILO_ACCOUNT, ILO_PASSWORD)
 
