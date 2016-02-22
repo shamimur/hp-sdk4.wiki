@@ -36,6 +36,12 @@ Next the rest object's **login()** method is called to initiate a rest session. 
 Once the rest object instance is created followed by the session initialization, the rest object is returned. Please remember to call the **logout()** method once the session is completed.
 
 HpRedfishExamples.py module  follows similar object creation pattern with related changes like  the default prefix is '/redfish/v1' and **redfish_client()**  method returns an instance of the Redfish client.
+
+
+Examples:
+-------------
+
+* `Example 1:change server bios settings </example1>`_
  
 
 
