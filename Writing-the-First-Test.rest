@@ -41,7 +41,7 @@ HpRedfishExamples.py module  follows similar object creation pattern with relate
 Examples:
 -------------
 
-* `Example 1:change server bios settings </example1>`_
+* `Example 1: change server bios settings </example1>`_
  
 
 
