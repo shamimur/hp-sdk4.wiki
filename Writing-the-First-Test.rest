@@ -22,7 +22,8 @@ The create_object() method calls the rest_client method (provided by API) which 
 ::
 
   def create_object(host, login_account, login_password):
-    restobj = rest_client(base_url=host,username=login_account, password=login_password, default_prefix='/rest/v1')  
+    restobj = rest_client(base_url=host,username=login_account, password=login_password, 
+                         default_prefix='/rest/v1')  
     restobj.login(auth="session")
     return restobj
 
