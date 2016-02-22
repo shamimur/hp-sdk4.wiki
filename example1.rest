@@ -73,3 +73,5 @@ The following example in HpRestfulApiExamples.py can be used to change system bi
 
 The method **ex1_change_bios_setting()** takes an instance of rest object (created in "Wirting the First Test" section), iLO host/ ip address, bios property of interest, the new value for the bios property, iLO user name. password and bios password as arguments.
 
+The **collection()** method is a generator function that returns collection members. In the above example, the collection uri passed as an argument to collection() method is '/rest/v1/system' and it yields the inline items if present or yields the member links. 
+
