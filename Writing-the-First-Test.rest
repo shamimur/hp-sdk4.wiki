@@ -34,6 +34,8 @@ The **rest_client()** method returns an instance of the Restful client and takes
 Next the rest object's **login()** method is called to initiate a rest session. The parameters for the login method are iLO user name, password and login type( default is Basic authentication). For "session" login, a session key is generated through a rest request.
 
 Once the rest object instance is created followed by the session initialization, the rest object is returned. Please remember to call the **logout()** method once the session is completed.
+
+HpRedfishExamples.py module  follows similar object creation pattern with related changes like  the default prefix is '/redfish/v1' and **redfish_client()**  method returns an instance of the Redfish client.
  
 
 
