@@ -1,4 +1,4 @@
-It is assumed that a rest/redfish object has been created and session has been initiated as mentioned in the `Writing first test <Writing-
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in the `Writing the First Test <wiki/Writing-the-First-Test>`_ section.
 
 Example 1: Change BIOS setting
 ==============================
