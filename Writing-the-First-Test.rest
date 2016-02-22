@@ -1,2 +1,12 @@
 Overall Test Structure
 ======================
+
+The best way to learn about the test structure and scripts is to look at the examples in HpRestfulApiExamples.py and HpRedfishApiExamples.py.
+
+The very first thing that needs to be done for a restful request is to create a rest object.
+
+Create a Rest Object
+---------------------
+
+   The example files mentioned above create a rest object by calling the **create_object()** method.
+
