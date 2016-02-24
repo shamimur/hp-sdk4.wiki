@@ -22,3 +22,11 @@ The **collection** method is a generator function that returns collection member
 
 ::
 
+Expected type is verified against  version 0 and 1 as version 1.0 will release soon.
+
+::
+
+           assert (get_type(system) == 'ComputerSystem.0' or get_type(system) == 'ComputerSystem.1')
+
+
+::
