@@ -90,5 +90,17 @@ any override properties passed as parameter.
 
 ::
 
+PUT request is performed and the response is checked.
+
+::
+
+  print 'PUT ' + json.dumps(new_bios_settings) + ' to ' + bios_uri
+        status, headers, response = rest_put(restobj, bios_uri, None, new_bios_settings)
+        print 'PUT response = ' + str(status)
+        print_extended_error(response)
+        assert status < 300
+
+::
+
   
 
