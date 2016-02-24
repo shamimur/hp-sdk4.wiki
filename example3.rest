@@ -3,3 +3,22 @@ It is assumed that a rest/redfish object has been created and a login session ha
 Example 3: Enable secure boot
 =============================
 
+The method **ex3_enable_secure_boot** takes an instance of rest object , iLO host/ ip address, boolean secure boot enable value, iLO login user name, iLO login password.
+
+::
+
+  def ex3_enable_secure_boot(restobj, host, secure_boot_enable, login_account,
+                           login_password):
+
+::
+
+The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Systems' and it yields the inline items if present else yields the member links for each system in the systems collection at /rest/v1/Systems. 
+
+::
+
+
+     for status, headers, system, memberuri in collection(restobj, host, '/rest/v1/Systems',
+                                                        None, login_account, login_password):
+
+::
+
