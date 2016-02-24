@@ -22,8 +22,6 @@ Default override parameter is checked, if None then it is set to an empty dictio
 
 ::
 
-::
-
 
 The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Systems' and it yields the inline items if present else yields the member links for each system in the systems collection at /rest/v1/Systems. 
 
