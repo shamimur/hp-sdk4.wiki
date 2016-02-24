@@ -17,7 +17,7 @@ The method **ex1_change_bios_setting** takes an instance of rest object , iLO ho
 ::
 
 
-The **collection()** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Systems' and it yields the inline items if present else yields the member links for each system in the systems collection at /rest/v1/Systems. 
+The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Systems' and it yields the inline items if present else yields the member links for each system in the systems collection at /rest/v1/Systems. 
 
 ::
 
