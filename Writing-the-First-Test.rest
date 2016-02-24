@@ -43,6 +43,7 @@ Examples:
 
 * `Example 1: change server bios settings <example1>`_
 * `Example 2: reset the server <example2>`_
+* `Example 3: enable secure boot <example2>`_
  
 
 
