@@ -54,14 +54,17 @@ get the BIOS settings through a restful GET request using the bios uri
 
 ::
 
-        # check to make sure the bios_property is supported
-        # if not, its OK to PATCH it but it will generate an error if not
-        # implemented and waste everyone's time
+check to make sure the bios_property is supported, if not, its OK to PATCH it but it will generate an error if not
+implemented and waste everyone's time
+
+::
+
         if bios_property not in bios_settings:
-            # not supported on this platform
-            print ('\tBIOS Property "' + bios_property + '" is not supported '
-                   'on this system')
+            print ('\tBIOS Property "' + bios_property + '" is not supported ' 
+                  'on this system')
             return
+
+::
 
         # if this BIOS resource doesn't support PATCH, go get the Settings,
         # which should
