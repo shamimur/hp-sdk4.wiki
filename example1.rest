@@ -5,7 +5,7 @@ Example 1: Change BIOS setting
 
 The following example in HpRestfulApiExamples.py can be used to change system bios settings.
 
-The method **ex1_change_bios_setting()** takes an instance of rest object (can be created by calling the create_object() method as shown  in "Wirting the First Test" section), iLO host/ ip address, bios property of interest, the new value for the bios property, iLO user name, password and bios password as arguments.
+The method **ex1_change_bios_setting()** takes an instance of rest object , iLO host/ ip address, bios property of interest, the new value for the bios property, iLO user name, password and bios password as arguments.
 
 
 ::
@@ -21,9 +21,11 @@ The **collection()** method is a generator function that returns collection memb
                                                          '/rest/v1/Systems',
                                                          None, login_account,
                                                          login_password):
+
 ::
 
-verify expectedm type, don't limit to version 0 here as we will rev to 1.0 at some
+verify expected type, don't limit to version 0 here as we will revision to 1.0 at some point
+
 ::
                assert (get_type(system) == 'ComputerSystem.0' or
                 get_type(system) == 'ComputerSystem.1')
