@@ -27,7 +27,7 @@ The **collection** method is a generator function that returns collection member
 
 ::
 
-Verify expected type against  version 0 and 1.0 as version 1.0 will release soon.
+Expected type is verified against  version 0 and 1 as version 1.0 will release soon.
 
 ::
 
@@ -36,7 +36,7 @@ Verify expected type against  version 0 and 1.0 as version 1.0 will release soon
 
 ::
 
-Find the BIOS uri from the collection.
+BIOS uri needs gets retrieved from the collection.
 
 ::
 
@@ -49,7 +49,7 @@ Find the BIOS uri from the collection.
 
 ::
 
-Next get the BIOS settings through a restful GET request using the bios uri.
+Next get the BIOS settings through a restful GET request using the BIOS uri.
 
 ::
        
@@ -68,7 +68,7 @@ Check to make sure the bios property of interest  is supported, if not, its OK t
 
 ::
 
-If this BIOS resource doesn't support PATCH (response header doesn't have PATCH),  get BIOS Settings,
+If this BIOS resource doesn't support PATCH (response header doesn't have PATCH),  get BIOS Settings.
         
 ::
 
