@@ -1,5 +1,6 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in `Writing the First Test <Writing-the-First-Test>`_ section.
 
+
 Example 2: Reset a server
 =========================
 
@@ -9,8 +10,7 @@ The method **ex2_reset_server** takes an instance of rest object , iLO host/ ip 
 ::
 
 
-  def ex1_change_bios_setting(restobj, host, bios_property, value, login_account,
-                            login_password, bios_password):
+   def ex2_reset_server(restobj, host, login_account, login_password):
 
 ::
 
