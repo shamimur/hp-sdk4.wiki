@@ -1,4 +1,5 @@
-It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in  `Writing the First Test <Writing-the-First-Test>`_ section.
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in  
+`Writing the First Test <Writing-the-First-Test>`_ section.
 
 Example 2: Reset a server
 ==============================
