@@ -65,6 +65,30 @@ Check the response header for PATCH, if PATCH is not supported get the Settings 
 
 ::
 
+Set up the PATCH request body with the property of interest and it's new value
+
+::
+
+  new_secure_boot_settings = dict()
+  new_secure_boot_settings['SecureBootEnable'] = secure_boot_enable
+
+::
+
+PATCH request is performed and the response  is checked
+
+::
+
+  print ('PATCH ' + json.dumps(new_secure_boot_settings) + ' to ' + secure_boot_uri)
+        status, headers, response = rest_patch(restobj, secure_boot_uri, 
+                                               new_secure_boot_settings)
+        print 'PATCH response = ' + str(status)
+        print_extended_error(response)
+        assert status < 300
+
+::
+
+  
+
 
 
 
