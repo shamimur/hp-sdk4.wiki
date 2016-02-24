@@ -29,8 +29,11 @@ The **collection()** method is a generator function that returns collection memb
 verify expected type, don't limit to version 0 here as we will revision to 1.0 at some point
 
 ::
+
                assert (get_type(system) == 'ComputerSystem.0' or
                 get_type(system) == 'ComputerSystem.1')
+
+
 ::
 
 find the BIOS URI
