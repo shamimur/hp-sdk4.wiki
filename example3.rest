@@ -46,3 +46,31 @@ Get the Secure Boot uri from the response collection.
 
 ::
 
+Get response collection for the Secure Boot uri .
+
+::
+
+  status, headers, secure_boot_settings = rest_get(restobj, secure_boot_uri, None)
+
+::
+
+Check the response header for PATCH, if PATCH is not supported get the Settings uri and send a GET request
+
+::
+
+  if not operation_allowed(headers, 'PATCH'):   
+            secure_boot_uri = secure_boot_settings['links']['Settings']['href']
+            status, headers, boot_settings = rest_get(restobj, host, secure_boot_uri)
+            assert operation_allowed(headers, 'PATCH') 
+
+::
+
+
+
+
+  
+
+
+
+  
+
