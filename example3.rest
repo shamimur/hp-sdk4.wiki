@@ -30,3 +30,19 @@ Expected type is verified against  version 0 and 1 as version 1.0 will release s
 
 
 ::
+
+Get the Secure Boot uri from the response collection.
+
+::
+
+  
+   if ('links' not in system['Oem']['Hp'] or 'SecureBoot' not in
+                system['Oem']['Hp']['links']):
+            print ('\t"SecureBoot" resource or feature is not supported on '
+                   'this system')
+            return
+        secure_boot_uri = system['Oem']['Hp']['links']['SecureBoot']['href']
+  
+
+::
+
