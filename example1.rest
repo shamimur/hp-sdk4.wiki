@@ -5,23 +5,33 @@ Example 1: Change BIOS setting
 
 The following example in HpRestfulApiExamples.py can be used to change system bios settings.
 
+The method **ex1_change_bios_setting()** takes an instance of rest object (can be created by calling the create_object() method as shown  in "Wirting the First Test" section), iLO host/ ip address, bios property of interest, the new value for the bios property, iLO user name, password and bios password as arguments.
+
+
 ::
 
   def ex1_change_bios_setting(restobj, host, bios_property, value, login_account,
                             login_password, bios_password):
-    print 'EXAMPLE 1:  Change a BIOS setting'
+::
 
-    # for each system in the systems collection at /rest/v1/Systems
+The **collection()** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Systems' and it yields the inline items if present else yields the member links for each system in the systems collection at /rest/v1/Systems. 
+
+::
     for status, headers, system, memberuri in collection(restobj, host,
                                                          '/rest/v1/Systems',
                                                          None, login_account,
                                                          login_password):
-        # verify expected type
-        # hint:  don't limit to version 0 here as we will rev to 1.0 at some
-        #        point hopefully with minimal changes
-        assert (get_type(system) == 'ComputerSystem.0' or
+::
+
+verify expectedm type, don't limit to version 0 here as we will rev to 1.0 at some
+::
+               assert (get_type(system) == 'ComputerSystem.0' or
                 get_type(system) == 'ComputerSystem.1')
-        # find the BIOS URI
+::
+
+find the BIOS URI
+
+::
         if ('links' not in system['Oem']['Hp'] or 'BIOS' not in
                 system['Oem']['Hp']['links']):
             print ('\tBIOS Settings resource or feature is not supported on '
