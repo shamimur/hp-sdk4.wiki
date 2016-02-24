@@ -113,4 +113,5 @@ bios setting done... quit
 
 ::
 
- A successful PATCH response will set the bios property value to the new value provided in bios settings, however the bios setting changes will get affected only after a system reset or reboot.
+
+A successful PATCH response will set the bios property value to the new value provided in bios settings, however the bios setting changes will get affected only after a system reset or reboot.
