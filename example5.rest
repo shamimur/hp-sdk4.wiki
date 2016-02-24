@@ -3,16 +3,16 @@ It is assumed that a rest/redfish object has been created and a login session ha
 Example 5: Change boot order
 ============================
 
-This is an example from HpRestfulApiExamples.py that can be used to change system bios settings.
+This is an example from HpRestfulApiExamples.py that can be used to change system boot order.
 
-The method **ex1_change_bios_setting** takes an instance of rest object , iLO host/ ip address, bios property of interest, the new value for the bios property, iLO user name, password and bios password as arguments.
+The method **ex5_change_boot_order** takes an instance of rest object , iLO host/ ip address,  iLO user name, password and bios password as arguments.
 
 
 ::
 
 
-  def ex1_change_bios_setting(restobj, host, bios_property, value, login_account,
-                            login_password, bios_password):
+  def ex5_change_boot_order(restobj, host, login_account, login_password,
+                          bios_password):
 
 ::
 
@@ -57,47 +57,58 @@ Next get the BIOS settings through a restful GET request using the BIOS uri.
 
 ::
 
-Check to make sure the bios property of interest  is supported, if not, its OK to PATCH it but it will generate an error if not implemented.
+Check and get the Boot uri, get collection for the Boot uri
 
 ::
 
-        if bios_property not in bios_settings:
-            print ('\tBIOS Property "' + bios_property + '" is not supported ' 
-                  'on this system')
+
+        if 'Boot' not in bios_settings['links']:
+            print ('\t"links" section in Bios settings does not have a Boot '
+                   'order resource')
             return
+        boot_uri = bios_settings['links']['Boot']['href']
+        status, headers, boot_settings = rest_get(restobj, boot_uri, None)
+        
 
 ::
 
-If this BIOS resource doesn't support PATCH (response header doesn't have PATCH),  get BIOS Settings.
+If this BIOS resource doesn't support PATCH (response header doesn't have PATCH),  get Boot Settings.
         
 ::
 
-        if not operation_allowed(headers, 'PATCH'):   
-            bios_uri = bios_settings['links']['Settings']['href']
-            status, headers, bios_settings = rest_get(restobj, bios_uri, None)
+        if not operation_allowed(headers, 'PATCH'):   # this is GET-only
+            boot_uri = boot_settings['links']['Settings']['href']
+            status, headers, boot_settings = rest_get(restobj, boot_uri, None)
          
 ::
 
-Only the BIOS property we want to change needs to be sent for PATCH request.
+Set up the PATCH request body.
 
 ::
 
-        new_bios_settings = dict()
-        new_bios_settings[bios_property] = value
+        new_boot_settings = dict()
+        new_boot_settings['PersistentBootConfigOrder'] = boot_settings['PersistentBootConfigOrder']
+
+::
+
+Set up the PATCH request header with BIOS password if any
+
+::
+
         request_headers = dict()
         if bios_password:
-            bios_password_hash = hashlib.sha256(bios_password.encode()).hexdigest().upper()
+            bios_password_hash = hashlib.sha256(
+                bios_password.encode()).hexdigest().upper()
             request_headers['X-HPRESTFULAPI-AuthToken'] = bios_password_hash
 
 ::
 
-BIOS property and it's new value are passed as a PATCH request to the BIOS settings uri.
+PATCH request is performed and the response is checked.
 
 ::
 
-        print 'PATCH ' + json.dumps(new_bios_settings) + ' to ' + bios_uri
-        status, headers, response = rest_patch(restobj, bios_uri,
-                                               new_bios_settings)
+        print 'PATCH ' + json.dumps(new_boot_settings) + ' to ' + boot_uri
+        status, headers, response = rest_patch(restobj, boot_uri, new_boot_settings)
         print 'PATCH response = ' + str(status)
         print_extended_error(response)
         assert status < 300
@@ -105,6 +116,4 @@ BIOS property and it's new value are passed as a PATCH request to the BIOS setti
 ::
 
 
-
-
-A successful PATCH response will set the BIOS property value to the new value provided in BIOS settings, however the BIOS setting changes will get affected only after a system reset or reboot.
+A successful PATCH response will set the Boot order is set in BIOS, however the BIOS setting changes will get affected only after a system reset or reboot.
