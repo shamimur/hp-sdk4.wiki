@@ -57,8 +57,7 @@ get the BIOS settings through a restful GET request using the bios uri
 
 ::
 
-check to make sure the bios_property is supported, if not, its OK to PATCH it but it will generate an error if not
-implemented and waste everyone's time
+check to make sure the bios property of interest  is supported, if not, its OK to PATCH it but it will generate an error if not implemented.
 
 ::
 
@@ -69,22 +68,28 @@ implemented and waste everyone's time
 
 ::
 
-        # if this BIOS resource doesn't support PATCH, go get the Settings,
-        # which should
-        if not operation_allowed(headers, 'PATCH'):   # this is GET-only
+if this BIOS resource doesn't support PATCH (response header doesn't have PATCH), go get the Settings,
+        
+::
+
+        if not operation_allowed(headers, 'PATCH'):   
             bios_uri = bios_settings['links']['Settings']['href']
             status, headers, bios_settings = rest_get(restobj, bios_uri, None)
-            # assert(operation_allowed(headers, 'PATCH'))   # this allows PATCH
+         
+::
 
-        # we don't need to PATCH back everything, just the one bios_property we
-        # want to change
+we don't need to PATCH back everything, just the one bios_property we want to change
+
+::
+
         new_bios_settings = dict()
         new_bios_settings[bios_property] = value
         request_headers = dict()
         if bios_password:
-            bios_password_hash = hashlib.sha256(
-                bios_password.encode()).hexdigest().upper()
+            bios_password_hash = hashlib.sha256(bios_password.encode()).hexdigest().upper()
             request_headers['X-HPRESTFULAPI-AuthToken'] = bios_password_hash
+
+::
 
         # perform the patch
         print 'PATCH ' + json.dumps(new_bios_settings) + ' to ' + bios_uri
