@@ -3,9 +3,9 @@ It is assumed that a rest/redfish object has been created and a login session ha
 Example 1: Change BIOS setting
 ==============================
 
-The following example in HpRestfulApiExamples.py can be used to change system bios settings.
+This is an example in HpRestfulApiExamples.py that can be used to change system bios settings.
 
-The method **ex1_change_bios_setting()** takes an instance of rest object , iLO host/ ip address, bios property of interest, the new value for the bios property, iLO user name, password and bios password as arguments.
+The method **ex1_change_bios_setting** takes an instance of rest object , iLO host/ ip address, bios property of interest, the new value for the bios property, iLO user name, password and bios password as arguments.
 
 
 ::
