@@ -18,7 +18,7 @@ Default override parameter is checked, if None then it is set to an empty dictio
 
   if not default_overrides:
         default_overrides = {}
-    print 'EXAMPLE 4:  Revert BIOS Settings to default'
+  print 'EXAMPLE 4:  Revert BIOS Settings to default'
 
 ::
 
