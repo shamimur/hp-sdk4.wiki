@@ -10,7 +10,8 @@ The method **ex2_reset_server** takes an instance of rest object , iLO host/ ip 
 ::
 
 
-   def ex2_reset_server(restobj, host, login_account, login_password):
+    def ex2_reset_server(restobj, host, login_account, login_password):
+
 
 ::
 
