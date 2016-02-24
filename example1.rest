@@ -23,11 +23,11 @@ The **collection()** method is a generator function that returns collection memb
 
 
      for status, headers, system, memberuri in collection(restobj, host, '/rest/v1/Systems',
-                                                          None, login_account, login_password):
+                                                        None, login_account, login_password):
 
 ::
 
-verify expected type, don't limit to version 0 here as we will revision to 1.0 at some point
+Verify expected type against  version 0 and 1.0 as version 1.0 will release soon.
 
 ::
 
@@ -36,7 +36,7 @@ verify expected type, don't limit to version 0 here as we will revision to 1.0 a
 
 ::
 
-find the BIOS URI
+Find the BIOS uri from the collection.
 
 ::
 
@@ -49,7 +49,7 @@ find the BIOS URI
 
 ::
 
-get the BIOS settings through a restful GET request using the bios uri
+Next get the BIOS settings through a restful GET request using the bios uri.
 
 ::
        
@@ -57,7 +57,7 @@ get the BIOS settings through a restful GET request using the bios uri
 
 ::
 
-check to make sure the bios property of interest  is supported, if not, its OK to PATCH it but it will generate an error if not implemented.
+Check to make sure the bios property of interest  is supported, if not, its OK to PATCH it but it will generate an error if not implemented.
 
 ::
 
@@ -68,7 +68,7 @@ check to make sure the bios property of interest  is supported, if not, its OK t
 
 ::
 
-if this BIOS resource doesn't support PATCH (response header doesn't have PATCH), go get the Settings,
+If this BIOS resource doesn't support PATCH (response header doesn't have PATCH),  get BIOS Settings,
         
 ::
 
@@ -78,7 +78,7 @@ if this BIOS resource doesn't support PATCH (response header doesn't have PATCH)
          
 ::
 
-we don't need to PATCH back everything, just the one bios_property we want to change
+Only the BIOS property we want to change needs to be sent for PATCH request.
 
 ::
 
@@ -91,7 +91,7 @@ we don't need to PATCH back everything, just the one bios_property we want to ch
 
 ::
 
-bios property and it's new value are passed as a PATCH request to the bios settings uri.
+BIOS property and it's new value are passed as a PATCH request to the BIOS settings uri.
 
 ::
 
@@ -104,7 +104,7 @@ bios property and it's new value are passed as a PATCH request to the bios setti
 
 ::
 
-bios setting done... quit
+BIOS setting done... quit
 
 
 ::
@@ -114,4 +114,4 @@ bios setting done... quit
 ::
 
 
-A successful PATCH response will set the bios property value to the new value provided in bios settings, however the bios setting changes will get affected only after a system reset or reboot.
+A successful PATCH response will set the BIOS property value to the new value provided in BIOS settings, however the BIOS setting changes will get affected only after a system reset or reboot.
