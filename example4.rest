@@ -63,7 +63,7 @@ Next get the BIOS settings through a restful GET request using the BIOS uri.
 
 ::
 
-Check the response header for PUT, if PUT is not supported get the Settings uri and send a GET request
+Check the response header for PUT, if PUT is not supported get the Settings uri and send a GET request.
 ::
 
         if not operation_allowed(headers, 'PUT'):   
@@ -74,3 +74,21 @@ Check the response header for PUT, if PUT is not supported get the Settings uri 
             status, headers, bios_settings = rest_get(restobj, bios_uri, None)
 
 ::
+
+Set up the PUT request body with default value, preserve the existion BIOS settings to avoid an error, and add
+any override properties passed as parameter.
+
+::
+
+  new_bios_settings = dict()
+        new_bios_settings['BaseConfig'] = 'default'
+        
+        new_bios_settings['Type'] = bios_settings['Type']
+        
+        for override in default_overrides:
+            new_bios_settings[override] = default_overrides[override]
+
+::
+
+  
+
