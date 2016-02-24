@@ -35,75 +35,28 @@ Expected type is verified against  version 0 and 1 as version 1.0 will release s
 
 ::
 
-BIOS uri  gets retrieved from the collection.
+Next the HTTP request body is set for the reset
 
 ::
 
-        if ('links' not in system['Oem']['Hp'] or 'BIOS' not in
-                system['Oem']['Hp']['links']):
-            print ('\tBIOS Settings resource or feature is not supported on '
-                   'this system')
-            return
-        bios_uri = system['Oem']['Hp']['links']['BIOS']['href']
+    action = dict()
+    action['Action'] = 'Reset'
+    action['ResetType'] = 'ForceRestart'     
 
 ::
 
-Next get the BIOS settings through a restful GET request using the BIOS uri.
-
-::
-       
-        status, headers, bios_settings = rest_get(restobj, bios_uri, None)
+POST request is sent next.
 
 ::
 
-Check to make sure the bios property of interest  is supported, if not, its OK to PATCH it but it will generate an error if not implemented.
-
-::
-
-        if bios_property not in bios_settings:
-            print ('\tBIOS Property "' + bios_property + '" is not supported ' 
-                  'on this system')
-            return
-
-::
-
-If this BIOS resource doesn't support PATCH (response header doesn't have PATCH),  get BIOS Settings.
-        
-::
-
-        if not operation_allowed(headers, 'PATCH'):   
-            bios_uri = bios_settings['links']['Settings']['href']
-            status, headers, bios_settings = rest_get(restobj, bios_uri, None)
-         
-::
-
-Only the BIOS property we want to change needs to be sent for PATCH request.
-
-::
-
-        new_bios_settings = dict()
-        new_bios_settings[bios_property] = value
-        request_headers = dict()
-        if bios_password:
-            bios_password_hash = hashlib.sha256(bios_password.encode()).hexdigest().upper()
-            request_headers['X-HPRESTFULAPI-AuthToken'] = bios_password_hash
-
-::
-
-BIOS property and it's new value are passed as a PATCH request to the BIOS settings uri.
-
-::
-
-        print 'PATCH ' + json.dumps(new_bios_settings) + ' to ' + bios_uri
-        status, headers, response = rest_patch(restobj, bios_uri,
-                                               new_bios_settings)
-        print 'PATCH response = ' + str(status)
+        print 'POST ' + json.dumps(action) + ' to ' + memberuri
+        status, headers, response = rest_post(restobj, memberuri, None, action)
+        print 'POST response = ' + str(status)
         print_extended_error(response)
-        assert status < 300
 
 ::
 
 
 
 
-A successful PATCH response will set the BIOS property value to the new value provided in BIOS settings, however the BIOS setting changes will get affected only after a system reset or reboot.
+A successful PATCH response will restart the system.
