@@ -55,3 +55,22 @@ BIOS uri  gets retrieved from the collection.
 
 ::  
 
+Next get the BIOS settings through a restful GET request using the BIOS uri.
+
+::
+       
+        status, headers, bios_settings = rest_get(restobj, bios_uri, None)
+
+::
+
+Check the response header for PUT, if PUT is not supported get the Settings uri and send a GET request
+::
+
+        if not operation_allowed(headers, 'PUT'):   
+            if 'Settings' not in bios_settings['links']:
+                print 'No BIOS settings resources allow PUT'
+                return
+            bios_uri = bios_settings['links']['Settings']['href']
+            status, headers, bios_settings = rest_get(restobj, bios_uri, None)
+
+::
