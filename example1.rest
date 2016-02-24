@@ -19,10 +19,8 @@ The **collection()** method is a generator function that returns collection memb
 ::
 
 
-    for status, headers, system, memberuri in collection(restobj, host,
-                                                         '/rest/v1/Systems',
-                                                         None, login_account,
-                                                         login_password):
+     for status, headers, system, memberuri in collection(restobj, host, '/rest/v1/Systems',
+                                                          None, login_account, login_password):
 
 ::
 
@@ -30,8 +28,7 @@ verify expected type, don't limit to version 0 here as we will revision to 1.0 a
 
 ::
 
-               assert (get_type(system) == 'ComputerSystem.0' or
-                get_type(system) == 'ComputerSystem.1')
+               assert (get_type(system) == 'ComputerSystem.0' or get_type(system) == 'ComputerSystem.1')
 
 
 ::
