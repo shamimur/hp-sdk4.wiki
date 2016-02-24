@@ -11,3 +11,18 @@ The method **ex4_bios_revert_default** takes an instance of rest object , iLO ho
                               default_overrides=None):
 
 ::
+
+Default override parameter is checked, if None then it is set to an empty dictionary
+
+::
+
+  if not default_overrides:
+        default_overrides = {}
+    print 'EXAMPLE 4:  Revert BIOS Settings to default'
+
+::
+
+
+
+  
+
