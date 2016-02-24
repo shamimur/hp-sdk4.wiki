@@ -102,5 +102,5 @@ PUT request is performed and the response is checked.
 
 ::
 
-  
+A successful PUT response implies that BIOS is set to default settings, however the changes will get affected only after a system reset or reboot.  
 
