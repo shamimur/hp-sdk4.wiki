@@ -80,7 +80,7 @@ any override properties passed as parameter.
 
 ::
 
-  new_bios_settings = dict()
+        new_bios_settings = dict()
         new_bios_settings['BaseConfig'] = 'default'
         
         new_bios_settings['Type'] = bios_settings['Type']
