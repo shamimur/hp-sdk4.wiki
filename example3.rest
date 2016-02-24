@@ -88,7 +88,7 @@ PATCH request is performed and the response  is checked
 ::
 
   
-
+A successful PATCH response implies that Secure Boot is set, however the  changes will get affected only after a system reset or reboot.
 
 
 
