@@ -2,3 +2,11 @@ It is assumed that a rest/redfish object has been created and a login session ha
 
 Example 4: Revert to default BIOS setting
 =========================================
+
+The method **ex4_bios_revert_default** takes an instance of rest object , iLO host/ ip address,  iLO user name, password and default override( default None) as arguments.
+
+::
+
+  def ex4_bios_revert_default(restobj, host, login_account, login_password,default_overrides=None):
+
+::
