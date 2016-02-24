@@ -28,7 +28,7 @@ verify expected type, don't limit to version 0 here as we will revision to 1.0 a
 
 ::
 
-               assert (get_type(system) == 'ComputerSystem.0' or get_type(system) == 'ComputerSystem.1')
+           assert (get_type(system) == 'ComputerSystem.0' or get_type(system) == 'ComputerSystem.1')
 
 
 ::
@@ -36,6 +36,7 @@ verify expected type, don't limit to version 0 here as we will revision to 1.0 a
 find the BIOS URI
 
 ::
+
         if ('links' not in system['Oem']['Hp'] or 'BIOS' not in
                 system['Oem']['Hp']['links']):
             print ('\tBIOS Settings resource or feature is not supported on '
@@ -43,8 +44,15 @@ find the BIOS URI
             return
         bios_uri = system['Oem']['Hp']['links']['BIOS']['href']
 
-        # get the BIOS object
+::
+
+get the BIOS settings through a restful GET request using the bios uri
+
+::
+       
         status, headers, bios_settings = rest_get(restobj, bios_uri, None)
+
+::
 
         # check to make sure the bios_property is supported
         # if not, its OK to PATCH it but it will generate an error if not
