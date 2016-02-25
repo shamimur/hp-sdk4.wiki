@@ -29,12 +29,12 @@ For each account in account service collection, get the account collection.
 ::
 
   for status, headers, account, memberuri in collection(restobj, host, account_collection,
-                                                        None, login_account,login_password):
+                                                       None, login_account,login_password):
 
 
 ::
 
-For the requested account to modify create a PATCH request body by adding the requested fields with value.
+For the requested account to modify, add the requested fields and value.
 
 ::
 
@@ -63,47 +63,30 @@ For the requested account to modify create a PATCH request body by adding the re
                 mod_user_oemhp_privs['VirtualPowerAndResetPriv'] = vpr
 ::
 
-Assign the requested privileges to the  new user, by default only the login privilege is enabled.
+Organize the PATCH request body.
 
 ::
 
-    user['Oem']['Hp']['Privileges'] = {}
-    user['Oem']['Hp']['Privileges']['RemoteConsolePriv'] = irc
-    user['Oem']['Hp']['Privileges']['iLOConfigPriv'] = cfg
-    user['Oem']['Hp']['Privileges']['VirtualMediaPriv'] = virtual_media
-    user['Oem']['Hp']['Privileges']['UserConfigPriv'] = usercfg
-    user['Oem']['Hp']['Privileges']['VirtualPowerAndResetPriv'] = vpr
+            if len(mod_user_oemhp_privs):
+                mod_user_oemhp['Privileges'] = mod_user_oemhp_privs
+            if len(mod_user_oemhp):
+                mod_user['Oem'] = {'Hp': mod_user_oemhp}
 
 ::
 
-Create the account through a POST request.
+Update the account through a PATCH request. Warning, if you don't change anything, you will
+get an HTTP 400 response back.
 
 ::
 
-    print 'POST ' + json.dumps(user) + ' to ' + account_collection
-    status, headers, response = rest_post(restobj, account_collection,
-                                          None, user)
-    print 'POST response = ' + str(status)
-    print_extended_error(response)
+            status, headers, response = rest_patch(restobj,memberuri, mod_user)
+            if status == 200:
+                print 'Account ' + memberuri + ' account modified'
+            else:
+                print ('Account ' + memberuri + ' account not modified. '
+                       'HTTP Status = ' + str(status))
+            print_extended_error(response)
+            return
 
 ::
 
-For a successful POST response status, get the new account uri from the response header
-
-::
-
-  if status == 201:
-        new_account_uri = headers['location']
-        print 'Account ' + new_account_uri + ' created'
-
-::
-
-Get the new account resource through a GET request. it is possible that a future version of iLO will
-simply return the new account resource in the create response.
-
-::
-
-        status, headers, acct = rest_get(restobj, urlparse.urlparse(new_account_uri).path,None)
-        assert status == 200
-
-::
