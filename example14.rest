@@ -38,7 +38,7 @@ For each system for the systems collection print the details
 
 ::
 
-  print '\tManufacturer:  ' + str(system['Manufacturer'])
+        print '\tManufacturer:  ' + str(system['Manufacturer'])
         print '\tModel:  ' + str(system['Model'])
         print '\tSerial Number:  ' + str(system['SerialNumber'])
         if 'VirtualSerialNumber' in system:
