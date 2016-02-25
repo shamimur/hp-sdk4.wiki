@@ -3,7 +3,7 @@ It is assumed that a rest/redfish object has been created and a login session ha
 Example 15: Mount virtual media ISO
 ===================================
 
-The method **ex15_mount_virtual_media_iso** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password, ISO image url and reboot target. Mount an ISO to virtual media and optionally specify whether it should be the boot target for the next server reset. if iso_url is left out, it unmounts the iso image. If boot_on_next_server_reset is left out the option is not set.
+The method **ex15_mount_virtual_media_iso** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password, ISO image url and reboot target. The method mounts an ISO to virtual media and optionally specifies whether it should be the boot target for the next server reset. If iso_url is left out, it unmounts the iso image. If boot_on_next_server_reset is left out the option is not set.
 
 ::
 
