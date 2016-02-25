@@ -52,21 +52,35 @@ Expected virtual media type is verified against VirtualMedia 0 and 1.
 
 ::
 
-For each virtual manager in managers media types are checked for DVD support, if supported the iso url parameter is added.
+For each virtual manager in managers media types are checked for DVD support, if supported the iso url parameter and other parameters are added to the PATCH request body.
 
 ::
 
             if 'DVD' in virtual_media['MediaTypes']:
                 mount = {'Image': iso_url}
-                # only add this if we are mounting and user specified
-                # something to set
-                if (iso_url is not None and
-                        boot_on_next_server_reset is not None):
+                if (iso_url is not None and boot_on_next_server_reset is not None):
                     mount['Oem'] = {
-                        'Hp': {
-                            'BootOnNextServerReset': boot_on_next_server_reset
-                        }}
+                                   'Hp': {
+                                            'BootOnNextServerReset': boot_on_next_server_reset
+                                         }
+                                   }
 
 ::
 
- 
+PATCH request is performed  and the response is checked, response 400 is found if virtual media is already in this state.
+
+::
+
+  print 'PATCH ' + json.dumps(mount) + ' to ' + memberuri
+                status, headers, response = rest_patch(restobj,
+                                                       memberuri, mount)
+                print 'PATCH response = ' + str(status)
+                print_extended_error(response)
+                if status == 400:
+                    # this will respond with 400 if the virtual_media state is
+                    # already in this state  assert(status < 300)
+                    pass
+                else:
+                    assert status < 300
+
+:: 
