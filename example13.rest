@@ -4,7 +4,7 @@ It is assumed that a rest/redfish object has been created and a login session ha
 Example 13: Set UID light
 =========================
 
-The method **ex13_set_uid_light** takes an instance of rest object , iLO host/ ip address, boolean uid (FALSE for turn off  or TRUE for turn on), iLO user name and  password as arguments.
+The method **ex13_set_uid_light** takes an instance of rest object , iLO host/ ip address, boolean uid state (FALSE for turn off  or TRUE for turn on), iLO user name and  password as arguments.
 
 
 ::
