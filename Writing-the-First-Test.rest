@@ -50,6 +50,8 @@ Examples:
 * `Example 7: find iLO mac address <example7>`_
 * `Example 8: add iLO user account <example8>`_
 * `Example 9: modify iLO user account <example9>`_
+* `Example 10: remove an iLO user account <example10>`_
+* `Example 11: dump iLO NIC state <example11>`_
 
  
 
