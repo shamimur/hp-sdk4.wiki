@@ -1,7 +1,7 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in  `Writing the First Test <Writing-the-First-Test>`_ section.
 
-Example 5: Change boot order
-============================
+Example 5: Change UEFI boot order
+=================================
 
 This is an example from HpRestfulApiExamples.py that can be used to change system boot order.
 
