@@ -1,0 +1,51 @@
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
+
+Example 15: Mount virtual media ISO
+===================================
+
+The method **ex15_mount_virtual_media_iso** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password, ISO image url and reboot target. Mount an ISO to virtual media and optionally specify whether it should be the boot target for the next server reset. if iso_url is left out, it unmounts the iso image. If boot_on_next_server_reset is left out the option is not set.
+
+::
+
+  def ex15_mount_virtual_media_iso(restobj, host, login_account, login_password,
+                                 iso_url=None, boot_on_next_server_reset=None):
+::
+
+The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Managers' and it yields the inline items if present else yields the member links for each manager in the systems collection at /rest/v1/Managers. 
+
+::
+
+
+     for status, headers, manager, memberuri in collection(restobj, host,'/rest/v1/Managers', 
+                                                          None,login_account, login_password):
+
+::
+
+Expected manager type is verified against  version 0 and 1 as version 1.0 will release soon.
+
+::
+
+           assert (get_type(manager) == 'Manager.0' or get_type(manager) == 'Manager.1')
+
+::
+
+For each managers in manager collection new collection response is collected for member links ethernet NICs uri.
+
+::
+
+  
+   for status, headers, nic, memberuri in collection(restobj, host,manager['links']
+                                                     ['EthernetNICs']['href'], None, 
+                                                     login_account, login_password):
+
+
+::
+
+Expected NIC type is verified against  interface 0 and 1.
+
+::
+
+   assert (get_type(nic) == 'EthernetNetworkInterface.0' or get_type(nic) == 
+           'EthernetNetworkInterface.1')
+
+::
