@@ -1,0 +1,90 @@
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
+
+Example 3: Enable secured boot
+==============================
+
+The method **ex7_find_ilo_mac_address** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password.
+
+::
+
+  def ex3_enable_secure_boot(restobj, host, secure_boot_enable, login_account,
+                           login_password):
+
+::
+
+The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Managers' and it yields the inline items if present else yields the member links for each manager in the systems collection at /rest/v1/Managers. 
+
+::
+
+
+     for status, headers, manager, memberuri in collection(restobj, host,'/rest/v1/Managers', one,
+                                                           login_account, login_password):
+
+::
+
+Expected manager type is verified against  version 0 and 1 as version 1.0 will release soon.
+
+::
+
+           assert (get_type(manager) == 'Manager.0' or get_type(manager) == 'Manager.1')
+
+::
+
+Get the Secure Boot uri from the response collection.
+
+::
+
+  
+   if ('links' not in system['Oem']['Hp'] or 'SecureBoot' not in
+                system['Oem']['Hp']['links']):
+            print ('\t"SecureBoot" resource or feature is not supported on '
+                   'this system')
+            return
+        secure_boot_uri = system['Oem']['Hp']['links']['SecureBoot']['href']
+  
+
+::
+
+Get response collection for the Secure Boot uri .
+
+::
+
+  status, headers, secure_boot_settings = rest_get(restobj, secure_boot_uri, None)
+
+::
+
+Check the response header for PATCH, if PATCH is not supported get the Settings uri and send a GET request
+
+::
+
+  if not operation_allowed(headers, 'PATCH'):   
+            secure_boot_uri = secure_boot_settings['links']['Settings']['href']
+            status, headers, boot_settings = rest_get(restobj, host, secure_boot_uri)
+            assert operation_allowed(headers, 'PATCH') 
+
+::
+
+Set up the PATCH request body with the property of interest and it's new value
+
+::
+
+  new_secure_boot_settings = dict()
+  new_secure_boot_settings['SecureBootEnable'] = secure_boot_enable
+
+::
+
+PATCH request is performed and the response  is checked
+
+::
+
+  print ('PATCH ' + json.dumps(new_secure_boot_settings) + ' to ' + secure_boot_uri)
+        status, headers, response = rest_patch(restobj, secure_boot_uri, 
+                                               new_secure_boot_settings)
+        print 'PATCH response = ' + str(status)
+        print_extended_error(response)
+        assert status < 300
+
+::
+
+  
+A successful PATCH response implies that Secure Boot is set, however the  changes will get affected only after a system reset or reboot.
