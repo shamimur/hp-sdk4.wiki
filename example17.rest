@@ -34,7 +34,7 @@ Expected manager type is verified against  version 0 and 1 as version 1.0 will r
 
 ::
 
-Action reset request is added for the PATCH request body.
+Action reset request is added for the POST request body.
 
 ::
 
@@ -42,7 +42,7 @@ Action reset request is added for the PATCH request body.
 
 ::
   
-PATCH request for ILO reset is performed and response status is checked.
+POST request for ILO reset is performed and response status is checked.
 
 ::
 
