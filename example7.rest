@@ -17,7 +17,7 @@ The **collection** method is a generator function that returns collection member
 
 
      for status, headers, manager, memberuri in collection(restobj, host,'/rest/v1/Managers', 
-                                                           None,login_account, login_password):
+                                                          None,login_account, login_password):
 
 ::
 
