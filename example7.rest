@@ -35,7 +35,7 @@ For each managers in manager collection new collection response is collected for
 
   
    for status, headers, nic, memberuri in collection(restobj, host, manager['links']['EthernetNICs']['href'], 
-                                                     None,login_account, login_password):
+                                                     None, login_account, login_password):
 
 
 ::
@@ -44,7 +44,8 @@ Expected NIC type is verified against  version 0 and 1.
 
 ::
 
-  assert (get_type(nic) == 'EthernetNetworkInterface.0' or get_type(nic) == 'EthernetNetworkInterface.1')
+       assert (get_type(nic) == 'EthernetNetworkInterface.0' or 
+               get_type(nic) == 'EthernetNetworkInterface.1')
 
 ::
 
@@ -55,7 +56,8 @@ Check the response for MacAddress, if found print it.
             if 'MacAddress' not in nic:
                 print '\tNIC resource does not contain "MacAddress" property'
             else:
-                print ('\t' + nic['Name'] + ' = ' + nic['MacAddress'] + '\t(' + nic['Status']['State'] + ')' )
+                print ('\t' + nic['Name'] + ' = ' + nic['MacAddress'] + '\t(' + nic['Status']['State']
+                       + ')' )
 
 ::
 
