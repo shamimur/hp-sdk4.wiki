@@ -25,8 +25,7 @@ Get the collection for '/rest/v1/AccountService' through a call to  **rest_get**
 ::
 
 Create a new  user account. 
-iLO has two user account properties, Login name is the string used as the user identity to log in, we use this for 'UserName'. User name is the friendly (or full) name of the user, to reverse.
-Use the iLO account login name as 'UserName' in the API.
+iLO has two user account properties, Login name is the string used as the user identity to log in, we use this for 'UserName'. User name is the friendly (or full) name of the user, potentially easy to reverse. Use the iLO account login name as 'UserName' in the API.
 Set up the iLO login credentials.
 
 ::
