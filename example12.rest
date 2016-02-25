@@ -1,4 +1,4 @@
-It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section as arguments.
 
 Example 12: Create, use, delete a user session
 ==============================================
@@ -9,4 +9,23 @@ The method **ex12_sessions** takes an instance of rest object , iLO host/ ip add
 
   def ex12_sessions(restobj, host, login_account, login_password):
 
+::
+
+Create a new session dictionary with iLO login username and login password.
+
+::
+ 
+  new_session = {"UserName": login_account, "Password": login_password}
+
+::
+
+Sent a POST request to the uri '/rest/v1/Sessions' with the created session dictionary as request body in json format.
+
+::
+
+  print 'POST ' + json.dumps(new_session) + ' to /rest/v1/Sessions'
+     status, headers, response = rest_post(restobj,'/rest/v1/Sessions',None, new_session)
+     print 'POST response = ' + str(status) + ', ' + str(response)
+     assert status == 201
+  
 ::
