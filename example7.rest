@@ -55,9 +55,7 @@ Check the response for MacAddress, if found print it.
             if 'MacAddress' not in nic:
                 print '\tNIC resource does not contain "MacAddress" property'
             else:
-                print ('\t' + nic['Name'] + ' = ' +
-                       nic['MacAddress'] + '\t(' + nic['Status']['State'] +
-                       ')')
+                print ('\t' + nic['Name'] + ' = ' + nic['MacAddress'] + '\t(' + nic['Status']['State'] + ')' )
 
 ::
 
