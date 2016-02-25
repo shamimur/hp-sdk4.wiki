@@ -53,7 +53,7 @@ Examples:
 * `Example 10: remove an iLO user account <example10>`_
 * `Example 11: dump iLO NIC state <example11>`_
 * `Example 12: create, use and delete user session <example12>`_
-* `Example 13: set UID led <example12>`_
+* `Example 13: set UID led <example13>`_
 
  
 
