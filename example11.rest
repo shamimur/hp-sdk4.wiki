@@ -54,8 +54,6 @@ Check the collection for NIC status states and print the states.
 
 ::
 
-            assert (get_type(nic) == 'EthernetNetworkInterface.0' or
-                    get_type(nic) == 'EthernetNetworkInterface.1')
             if nic['Status']['State'] == 'Enabled':
                 print '\t' + nic['Name']
                 if 'MacAddress' not in nic:
