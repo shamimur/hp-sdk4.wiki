@@ -49,7 +49,7 @@ Examples:
 * `Example 6: change temporary boot order <example6>`_
 * `Example 7: find iLO mac address <example7>`_
 * `Example 8: add iLO user account <example8>`_
-* `Example 9: modify iLO user account <example7>`_
+* `Example 9: modify iLO user account <example9>`_
 
  
 
