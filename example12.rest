@@ -53,7 +53,7 @@ Add the session key retrieved from response header to request header. Send a GET
 
 ::
 
-Send  DELETE request to the session uri in order to log out of the session
+Send  DELETE request to the session uri in order to log out of the session and check the response status.
 
 ::
 
