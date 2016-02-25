@@ -34,8 +34,7 @@ For each managers in manager collection new collection response is collected for
 ::
 
   
-   for status, headers, nic, memberuri in collection(restobj, host, 
-                                                     manager['links']['EthernetNICs']['href'], 
+   for status, headers, nic, memberuri in collection(restobj, host,manager['links']['EthernetNICs']['href'] , 
                                                      None, login_account, login_password):
 
 
