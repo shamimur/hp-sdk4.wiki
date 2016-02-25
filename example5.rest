@@ -116,4 +116,4 @@ PATCH request is performed and the response is checked.
 ::
 
 
-A successful PATCH response will set the Boot order  in BIOS, however the BIOS setting changes will get affected only after a system reset or reboot.
+A successful PATCH response will set the Boot order  in BIOS, however the settings remain pending until next reboot.
