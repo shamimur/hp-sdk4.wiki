@@ -1,0 +1,55 @@
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in `Writing the First Test <Writing-the-First-Test>`_ section.
+
+
+Example 16: Set server asset tag
+================================
+
+The method **ex16_set_server_asset_tag** takes an instance of rest object, iLO host/ ip address, iLO user name, password and asset tag to be set as arguments.
+
+
+::
+
+
+    def ex16_set_server_asset_tag(restobj, host, login_account, login_password, asset_tag):
+
+
+::
+
+
+The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Systems' and it yields the inline items if present else yields the member links for each system in the systems collection at /rest/v1/Systems. 
+
+::
+
+
+     for status, headers, system, memberuri in collection(restobj, host, '/rest/v1/Systems',
+                                                        None, login_account, login_password):
+
+::
+
+Expected type is verified against  version 0 and 1 as version 1.0 will release soon.
+
+::
+
+           assert (get_type(system) == 'ComputerSystem.0' or get_type(system) == 'ComputerSystem.1')
+
+
+::
+
+For each system for the systems collection asset tag parameter is set as the body for PATCH request.
+
+::
+
+   obj = {'AssetTag': asset_tag}
+
+::
+
+The PATCH request is performed with the asset tag in the body.
+
+::
+
+        print 'PATCH ' + json.dumps(obj) + ' to ' + memberuri
+        status, headers, response = rest_patch(restobj, memberuri, obj)
+        print 'PATCH response = ' + str(status)
+        print_extended_error(response)
+
+::
