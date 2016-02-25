@@ -29,23 +29,27 @@ Expected manager type is verified against  version 0 and 1 as version 1.0 will r
 
 ::
 
-For each managers in manager collection new collection response is collected for member links ethernet NICs uri.
+For each managers in manager collection, virtual media  links are checked, if found collections are generated for the virtual media urls.
 
 ::
 
   
-   for status, headers, nic, memberuri in collection(restobj, host,manager['links']
-                                                     ['EthernetNICs']['href'], None, 
-                                                     login_account, login_password):
+        if 'VirtualMedia' not in manager['links']:
+            print '\tVirtualMedia not available in manager links'
+            continue
 
+        
+        for status, headers, virtual_media, memberuri in collection(
+                restobj, host, manager['links']['VirtualMedia']['href'], None,
+                login_account, login_password):
+::
+
+Expected virtual media type is verified against VirtualMedia 0 and 1.
 
 ::
 
-Expected NIC type is verified against  interface 0 and 1.
+   assert (get_type(virtual_media) == 'VirtualMedia.0' or get_type(virtual_media) == 'VirtualMedia.1')
 
 ::
 
-   assert (get_type(nic) == 'EthernetNetworkInterface.0' or get_type(nic) == 
-           'EthernetNetworkInterface.1')
 
-::
