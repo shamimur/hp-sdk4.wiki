@@ -3,7 +3,7 @@ It is assumed that a rest/redfish object has been created and a login session ha
 Example 8: Add iLO user account
 ===============================
 
-The method **ex8_add_ilo_user_account** takes an instance of rest object , iLO host/ ip address, iLO login user name, iLO login password, new ILO user name, new iLO password, 
+The method **ex8_add_ilo_user_account** takes an instance of rest object , iLO host/ ip address, iLO login user name, iLO login password, new ILO user name, new iLO password, remote consile privilege, iLO configuration privilege, virtual media privilege, user configuration privilege and virtual power and reset privilege.
 
 ::
 
@@ -24,12 +24,14 @@ Get the collection for '/rest/v1/AccountService' through a call to  **rest_get**
 
 ::
 
-Create a new account for POST request body
+Create a new  user account 
 iLO has two user account properties:
 Login name = the string used as the user identity to log in - we use this for 'UserName'
 User name = the friendly (or full) name of the user, to reverse.
 
 Use the iLO account login name as 'UserName' in the API.
+
+Set up the iLO login credentials.
 
 ::
 
@@ -39,21 +41,56 @@ Use the iLO account login name as 'UserName' in the API.
         'Oem': {}
       }
 
+      user['Oem']['Hp'] = {}
+      user['Oem']['Hp']['LoginName'] = new_ilo_username
+
 ::
 
-Supply the full name as LoginName
+Assign the requested privileges to the  new user, by default only the login privilege is enabled.
 
 ::
+
+    user['Oem']['Hp']['Privileges'] = {}
+    user['Oem']['Hp']['Privileges']['RemoteConsolePriv'] = irc
+    user['Oem']['Hp']['Privileges']['iLOConfigPriv'] = cfg
+    user['Oem']['Hp']['Privileges']['VirtualMediaPriv'] = virtual_media
+    user['Oem']['Hp']['Privileges']['UserConfigPriv'] = usercfg
+    user['Oem']['Hp']['Privileges']['VirtualPowerAndResetPriv'] = vpr
+
+::
+
+Create the account through a POST request.
+
+::
+
+  print 'POST ' + json.dumps(user) + ' to ' + account_collection
+    status, headers, response = rest_post(restobj, account_collection,
+                                          None, user)
+    print 'POST response = ' + str(status)
+    print_extended_error(response)
+
+::
+
+For a successful POST response status, get the new account uri from the response header
+
+::
+
+  if status == 201:
+        new_account_uri = headers['location']
+        print 'Account ' + new_account_uri + ' created'
+
+::
+
+Get the new account resource through a GET request. it is possible that a future version of iLO will
+simply return the new account resource in the create response.
+
+::
+
+        status, headers, acct = rest_get(restobj, urlparse.urlparse(new_account_uri).path,None)
+        assert status == 200
+
+::
+
+   
 
   
-   user['Oem']['Hp'] = {}
-
-::
-
-LoginName gets the friendly user name
-
-::
-
-  user['Oem']['Hp']['LoginName'] = new_ilo_username
-::
-
