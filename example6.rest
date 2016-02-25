@@ -5,14 +5,14 @@ Example 6: Change temporary boot order
 
 This is an example from HpRestfulApiExamples.py that can be used to change system boot order.
 
-The method **ex5_change_boot_order** takes an instance of rest object , iLO host/ ip address,  iLO user name, password and bios password as arguments.
+The method **ex6_change_temporary_boot_order** takes an instance of rest object , iLO host/ ip address, boot target,  iLO user name, password and bios password as arguments.
 
 
 ::
 
 
-  def ex5_change_boot_order(restobj, host, login_account, login_password,
-                          bios_password):
+  def ex6_change_temporary_boot_order(restobj, host, boottarget, login_account,
+                                    login_password):
 
 ::
 
@@ -36,84 +36,30 @@ Expected type is verified against  version 0 and 1 as version 1.0 will release s
 
 ::
 
-BIOS uri  gets retrieved from the collection.
+If the requested boot target is a valid one, set up the PATCH request body
 
 ::
 
-        if ('links' not in system['Oem']['Hp'] or 'BIOS' not in
-                system['Oem']['Hp']['links']):
-            print ('\tBIOS Settings resource or feature is not supported on '
-                   'this system')
-            return
-        bios_uri = system['Oem']['Hp']['links']['BIOS']['href']
+   if boottarget in system['Boot']['BootSourceOverrideSupported']:
+
+            # build a PATCH payload to change to the requested boot target
+            boot = dict()
+            boot['Boot'] = dict()
+            boot['Boot']['BootSourceOverrideTarget'] = boottarget
 
 ::
 
-Next get the BIOS settings through a restful GET request using the BIOS uri.
-
-::
-       
-        status, headers, bios_settings = rest_get(restobj, bios_uri, None)
+PATCH request is sent and the PATCH response collection is retrieved.
 
 ::
 
-Check and get the Boot uri, get collection for the Boot uri
+  print 'PATCH ' + json.dumps(boot) + ' to ' + memberuri
+            status, headers, response = rest_patch(restobj, memberuri, boot)
+            print 'PATCH response = ' + str(status)
+            print_extended_error(response)
 
 ::
 
-
-        if 'Boot' not in bios_settings['links']:
-            print ('\t"links" section in Bios settings does not have a Boot '
-                   'order resource')
-            return
-        boot_uri = bios_settings['links']['Boot']['href']
-        status, headers, boot_settings = rest_get(restobj, boot_uri, None)
-        
-
-::
-
-If this BIOS resource doesn't support PATCH (response header doesn't have PATCH),  get Boot Settings.
-        
-::
-
-        if not operation_allowed(headers, 'PATCH'):   # this is GET-only
-            boot_uri = boot_settings['links']['Settings']['href']
-            status, headers, boot_settings = rest_get(restobj, boot_uri, None)
-         
-::
-
-Set up the PATCH request body.
-
-::
-
-        new_boot_settings = dict()
-        new_boot_settings['PersistentBootConfigOrder'] = boot_settings['PersistentBootConfigOrder']
-
-::
-
-Set up the PATCH request header with BIOS password if any
-
-::
-
-        request_headers = dict()
-        if bios_password:
-            bios_password_hash = hashlib.sha256(
-                bios_password.encode()).hexdigest().upper()
-            request_headers['X-HPRESTFULAPI-AuthToken'] = bios_password_hash
-
-::
-
-PATCH request is performed and the response is checked.
-
-::
-
-        print 'PATCH ' + json.dumps(new_boot_settings) + ' to ' + boot_uri
-        status, headers, response = rest_patch(restobj, boot_uri, new_boot_settings)
-        print 'PATCH response = ' + str(status)
-        print_extended_error(response)
-        assert status < 300
-
-::
 
 
 A successful PATCH response will set the Boot order  in BIOS, however the settings remain pending until next reboot.
