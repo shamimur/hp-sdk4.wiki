@@ -7,8 +7,7 @@ The method **ex7_find_ilo_mac_address** takes an instance of rest object , iLO h
 
 ::
 
-  def ex3_enable_secure_boot(restobj, host, secure_boot_enable, login_account,
-                           login_password):
+  def ex7_find_ilo_mac_address(restobj, host, login_account, login_password):
 
 ::
 
