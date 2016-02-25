@@ -69,4 +69,20 @@ For each system for the systems collection print the details
 
 ::
 
+Print host correlation details if available.
+
+::
+
+        if 'HostCorrelation' in system:
+            if 'HostFQDN' in system['HostCorrelation']:
+                print '\tHost FQDN:  ' + system['HostCorrelation']['HostFQDN']
+            if 'HostMACAddress' in system['HostCorrelation']:
+                for mac in system['HostCorrelation']['HostMACAddress']:
+                    print '\tHost MAC Address:  ' + str(mac)
+            if 'HostName' in system['HostCorrelation']:
+                print '\tHost Name:  ' + system['HostCorrelation']['HostName']
+            if 'IPAddress' in system['HostCorrelation']:
+                for ip_address in system['HostCorrelation']['IPAddress']:
+                    print '\tHost IP Address:  ' + str(ip_address)
   
+::
