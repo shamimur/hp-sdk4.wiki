@@ -1,7 +1,7 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned `Writing the First Test <Writing-the-First-Test>`_ section.
 
-Example 7: Find iLO mac address
-===============================
+Example 18: Get iLO NIC
+=======================
 
 The method **ex18_get_ilo_nic** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password, and active flag as arguments.
 
