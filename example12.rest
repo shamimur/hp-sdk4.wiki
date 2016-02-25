@@ -1,0 +1,12 @@
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
+
+Example 12: Create, use, delete a user session
+==============================================
+
+The method **ex12_sessions** takes an instance of rest object , iLO host/ ip address, iLO login user name and iLO login password.
+
+::
+
+  def ex12_sessions(restobj, host, login_account, login_password):
+
+::
