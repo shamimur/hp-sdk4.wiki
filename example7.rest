@@ -45,7 +45,8 @@ Expected NIC type is verified against  interface 0 and 1.
 
 ::
 
-   assert (get_type(nic) == 'EthernetNetworkInterface.0' or get_type(nic) == 'EthernetNetworkInterface.1')
+   assert (get_type(nic) == 'EthernetNetworkInterface.0' or get_type(nic) == 
+           'EthernetNetworkInterface.1')
 
 ::
 
