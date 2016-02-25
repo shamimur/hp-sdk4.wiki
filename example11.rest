@@ -50,14 +50,34 @@ Expected NIC type is verified against  interface 0 and 1.
 
 ::
 
-Check the response for MacAddress, if found print it.
+Check the collection for NIC status states and print the states.
 
 ::
 
-            if 'MacAddress' not in nic:
-                print '\tNIC resource does not contain "MacAddress" property'
-            else:
-                print ('\t' + nic['Name'] + ' = ' + nic['MacAddress'] + '\t(' + nic['Status']
-                       ['State'] + ')' )
+            assert (get_type(nic) == 'EthernetNetworkInterface.0' or
+                    get_type(nic) == 'EthernetNetworkInterface.1')
+            if nic['Status']['State'] == 'Enabled':
+                print '\t' + nic['Name']
+                if 'MacAddress' not in nic:
+                    print ('\tNo MacAddress information available (no '
+                           '"MacAddress" property in NIC resource)')
+                else:
+                    print '\tMAC: ' + str(nic['MacAddress'])
+                print '\tSpeed: ' + str(nic['SpeedMbps'])
+                print '\tAutosense:  ' + str(nic['Autosense'])
+                print '\tFull Duplex:  ' + str(nic['FullDuplex'])
+                if 'FQDN' not in nic:
+                    print '\tNo FQDN information available'
+                else:
+                    print '\tFQDN:  ' + str(nic['FQDN'])
+                for addr in nic['IPv4Addresses']:
+                    print ('\tIPv4 Address:  ' + addr['Address'] + ' from ' +
+                           addr['AddressOrigin'])
+                if 'IPv6Addresses' not in nic:
+                    print '\tIPv6Addresses information not available'
+                else:
+                    for addr in nic['IPv6Addresses']:
+                        print ('\tIPv6 Address:  ' + addr['Address'] + ' from '
+                               + addr['AddressOrigin'])
 
 ::
