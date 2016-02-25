@@ -29,7 +29,7 @@ Expected manager type is verified against  version 0 and 1 as version 1.0 will r
 
 ::
 
-For each managers in manager collection new collection response is collected for member links ethernet NICs uri.
+For each manager in manager collection new collection response is collected for member links ethernet NICs uri.
 
 ::
 
