@@ -53,6 +53,14 @@ Add the session key retrieved from response header to request header. Send a GET
 
 ::
 
+Send  DELETE request to the session uri in order to log out of the session
 
+::
+
+    status, headers, response = rest_delete(restobj, session_uri, None)
+    assert status == 200
+    print '\tSession ' + session_uri + ' logged out'
+
+::
 
  
