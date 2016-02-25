@@ -56,7 +56,7 @@ Examples:
 * `Example 13: set UID led <example13>`_
 * `Example 14: get computer details <example14>`_
 * `Example 15: mount virtual media ISO <example15>`_
-* `Example 16: set server asset tag<example16>`_
+* `Example 16: set server asset tag <example16>`_
 
  
 
