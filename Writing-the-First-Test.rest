@@ -55,6 +55,7 @@ Examples:
 * `Example 12: create, use and delete user session <example12>`_
 * `Example 13: set UID led <example13>`_
 * `Example 14: get computer details <example14>`_
+* `Example 15: mount virtual media ISO <example15>`_
 
  
 
