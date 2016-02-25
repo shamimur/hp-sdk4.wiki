@@ -29,61 +29,35 @@ Expected manager type is verified against  version 0 and 1 as version 1.0 will r
 
 ::
 
-Get the Secure Boot uri from the response collection.
+For each managers in manager collection new collection response is collected for member links ethernet NICs uri.
 
 ::
 
   
-   if ('links' not in system['Oem']['Hp'] or 'SecureBoot' not in
-                system['Oem']['Hp']['links']):
-            print ('\t"SecureBoot" resource or feature is not supported on '
-                   'this system')
-            return
-        secure_boot_uri = system['Oem']['Hp']['links']['SecureBoot']['href']
-  
+   for status, headers, nic, memberuri in collection(restobj, host, manager['links']['EthernetNICs']['href'], None,
+                                                     login_account, login_password):
+
 
 ::
 
-Get response collection for the Secure Boot uri .
+Expected NIC type is verified against  version 0 and 1.
 
 ::
 
-  status, headers, secure_boot_settings = rest_get(restobj, secure_boot_uri, None)
+  assert (get_type(nic) == 'EthernetNetworkInterface.0' or get_type(nic) == 'EthernetNetworkInterface.1')
 
 ::
 
-Check the response header for PATCH, if PATCH is not supported get the Settings uri and send a GET request
+Check the response for MacAddress, if found print it.
 
 ::
 
-  if not operation_allowed(headers, 'PATCH'):   
-            secure_boot_uri = secure_boot_settings['links']['Settings']['href']
-            status, headers, boot_settings = rest_get(restobj, host, secure_boot_uri)
-            assert operation_allowed(headers, 'PATCH') 
+            if 'MacAddress' not in nic:
+                print '\tNIC resource does not contain "MacAddress" property'
+            else:
+                print ('\t' + nic['Name'] + ' = ' +
+                       nic['MacAddress'] + '\t(' + nic['Status']['State'] +
+                       ')')
 
 ::
 
-Set up the PATCH request body with the property of interest and it's new value
-
-::
-
-  new_secure_boot_settings = dict()
-  new_secure_boot_settings['SecureBootEnable'] = secure_boot_enable
-
-::
-
-PATCH request is performed and the response  is checked
-
-::
-
-  print ('PATCH ' + json.dumps(new_secure_boot_settings) + ' to ' + secure_boot_uri)
-        status, headers, response = rest_patch(restobj, secure_boot_uri, 
-                                               new_secure_boot_settings)
-        print 'PATCH response = ' + str(status)
-        print_extended_error(response)
-        assert status < 300
-
-::
-
-  
-A successful PATCH response implies that Secure Boot is set, however the  changes will get affected only after a system reset or reboot.
