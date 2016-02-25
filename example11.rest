@@ -1,6 +1,6 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
 
-Example 11: Dump iLO nic states
+Example 11: Dump iLO NIC states
 ===============================
 
 The method **ex11_dump_ilo_nic** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password.
