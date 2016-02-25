@@ -1,7 +1,7 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in `Writing the First Test <Writing-the-First-Test>`_ section.
 
 
-Example 17:Reset iLO
+Example 17: Reset iLO
 ================================
 
 The method **ex17_reset_ilo** takes an instance of rest object, iLO host/ ip address, iLO user name and password  as arguments.
@@ -42,7 +42,7 @@ Action reset request is added for the POST request body.
 
 ::
   
-POST request for ILO reset is performed and response status is checked.
+POST request for iLO reset is performed and response status is checked.
 
 ::
 
