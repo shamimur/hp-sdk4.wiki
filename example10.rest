@@ -6,7 +6,7 @@ Example 10: Remove iLO user account
 The method **ex10_remove_ilo_account** takes an instance of rest object , iLO host/ ip address, iLO login user name, iLO password and  iLO login name for the account to be removed.
 ::
 
-  ex10_remove_ilo_account(restobj, host, login_account, login_password,ilo_loginname_to_remove):
+  def ex10_remove_ilo_account(restobj, host, login_account, login_password,ilo_loginname_to_remove):
 ::
 
 Get the collection for '/rest/v1/AccountService' through a call to  **rest_get** function.
