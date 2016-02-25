@@ -1,7 +1,7 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
 
-Example 3: Enable secure boot
-=============================
+Example 3: Enable secured boot
+==============================
 
 The method **ex3_enable_secure_boot** takes an instance of rest object , iLO host/ ip address, boolean secure boot enable value, iLO login user name, iLO login password.
 
