@@ -1,0 +1,47 @@
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
+
+Example 10: Remove iLO user account
+===============================
+
+The method **ex10_remove_ilo_account** takes an instance of rest object , iLO host/ ip address, iLO login user name, iLO password and  iLO login name for the account to be removed.
+::
+
+  ex10_remove_ilo_account(restobj, host, login_account, login_password,ilo_loginname_to_remove):
+::
+
+Get the collection for '/rest/v1/AccountService' through a call to  **rest_get** function.
+
+::
+
+
+     status, headers, obj = rest_get(restobj, '/rest/v1/AccountService', None)
+     assert status == 200
+     account_collection = obj['links']['Accounts']['href']
+
+::
+
+For each account in account service collection, get the account collection.
+
+::
+
+  for status, headers, account, memberuri in collection(restobj, host, account_collection,
+                                                       None, login_account,login_password):
+
+
+::
+
+For the requested account to be removed, send a DELETE request to the account uri.
+iLO has two user account properties:
+Login name = the string used as the user identity to log in - we use this for 'UserName'
+User name = the friendly (or full) name of the user, potentially easy to reverse, so be careful - use the
+ iLO account login name as 'UserName' in the API
+
+::
+
+      if account['UserName'] == ilo_loginname_to_remove:
+            status, headers, response = rest_delete(restobj, memberuri, None)
+            print_extended_error(response)
+            assert status == 200
+            print 'Account ' + memberuri + ' removed'
+            return
+::
