@@ -32,8 +32,8 @@ For each account in account service collection, get the account collection.
 ::
 
 For the requested account to be removed, send a DELETE request to the account uri.
-ILO has two user account properties:
-Login name = the string used as the user identity to log in - we use this for 'UserName'
+|iLO has two user account properties:
+|Login name = the string used as the user identity to log in - we use this for 'UserName'
 User name = the friendly (or full) name of the user, potentially easy to reverse, so be careful - use the
 iLO account login name as 'UserName' in the API
 
