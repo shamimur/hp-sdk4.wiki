@@ -63,7 +63,7 @@ Create the account through a POST request.
 
 ::
 
-  print 'POST ' + json.dumps(user) + ' to ' + account_collection
+    print 'POST ' + json.dumps(user) + ' to ' + account_collection
     status, headers, response = rest_post(restobj, account_collection,
                                           None, user)
     print 'POST response = ' + str(status)
