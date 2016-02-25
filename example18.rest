@@ -50,7 +50,7 @@ Expected NIC type is verified against  interface 0 and 1.
 
 ::
 
-Return the nic and uri information.
+Return the nic collection and uri information.
 
 ::
 
