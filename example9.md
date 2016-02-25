@@ -1,6 +1,6 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
 
-Example 8: Modify iLO user account
+Example 9: Modify iLO user account
 ===============================
 
 The method **ex9_modify_ilo_user_account** takes an instance of rest object , iLO host/ ip address, iLO login user name, iLO login account name to modify, new ILO login name, new user name, new password, remote console privilege, iLO configuration privilege, virtual media privilege, user configuration privilege and virtual power and reset privilege.
@@ -24,7 +24,7 @@ Get the collection for '/rest/v1/AccountService' through a call to  **rest_get**
 
 ::
 
-For each account in account service collection, get the account collection data.
+For each account in account service collection, get the account collection.
 
 ::
 
