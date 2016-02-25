@@ -54,7 +54,7 @@ Prepare the PATCH request header based on the requested UID state parameter.
 
 ::
 
-Perform the PATCH action, check the response
+Perform the PATCH action, check the response.
 
 ::
 
