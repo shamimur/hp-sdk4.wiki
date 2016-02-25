@@ -1,7 +1,7 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
 
-Example 3: Enable secured boot
-==============================
+Example 7: Find iLO mac address
+===============================
 
 The method **ex7_find_ilo_mac_address** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password.
 
