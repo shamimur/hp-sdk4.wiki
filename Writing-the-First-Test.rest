@@ -58,6 +58,7 @@ Examples:
 * `Example 15: mount virtual media ISO <example15>`_
 * `Example 16: set server asset tag <example16>`_
 * `Example 17: reset iLO <example17>`_
+* `Example 18: get iLO NIC <example17>`_
 
  
 
