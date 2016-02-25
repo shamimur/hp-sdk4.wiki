@@ -52,4 +52,21 @@ Expected virtual media type is verified against VirtualMedia 0 and 1.
 
 ::
 
+For each virtual manager in managers media types are checked for DVD support, if supported the iso url parameter is added.
 
+::
+
+            if 'DVD' in virtual_media['MediaTypes']:
+                mount = {'Image': iso_url}
+                # only add this if we are mounting and user specified
+                # something to set
+                if (iso_url is not None and
+                        boot_on_next_server_reset is not None):
+                    mount['Oem'] = {
+                        'Hp': {
+                            'BootOnNextServerReset': boot_on_next_server_reset
+                        }}
+
+::
+
+ 
