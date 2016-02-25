@@ -47,6 +47,7 @@ Examples:
 * `Example 4: revert to default bios settings <example4>`_
 * `Example 5: change UEFI boot order <example5>`_
 * `Example 6: change temporary boot order <example6>`_
+* `Example 7: find iLO mac address <example7>`_
 
  
 
