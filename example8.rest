@@ -1,0 +1,59 @@
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section.
+
+Example 8: Add iLO user account
+===============================
+
+The method **ex8_add_ilo_user_account** takes an instance of rest object , iLO host/ ip address, iLO login user name, iLO login password, new ILO user name, new iLO password, 
+
+::
+
+  def ex8_add_ilo_user_account(restobj, host, login_account, login_password,
+                               new_ilo_loginname, new_ilo_username,
+                               new_ilo_password, irc=False, cfg=False,
+                               virtual_media=False, usercfg=False, vpr=False):
+::
+
+Get the collection for '/rest/v1/AccountService' through a call to  **rest_get** function. This example doesn't use the collection method.
+
+::
+
+
+     status, headers, obj = rest_get(restobj, '/rest/v1/AccountService', None)
+     assert status == 200
+     account_collection = obj['links']['Accounts']['href']
+
+::
+
+Create a new account for POST request body
+iLO has two user account properties:
+Login name = the string used as the user identity to log in - we use this for 'UserName'
+User name = the friendly (or full) name of the user, to reverse.
+
+Use the iLO account login name as 'UserName' in the API.
+
+::
+
+      user = {
+        'UserName': new_ilo_loginname,
+        'Password': new_ilo_password,
+        'Oem': {}
+      }
+
+::
+
+Supply the full name as LoginName
+
+::
+
+  
+   user['Oem']['Hp'] = {}
+
+::
+
+LoginName gets the friendly user name
+
+::
+
+  user['Oem']['Hp']['LoginName'] = new_ilo_username
+::
+
