@@ -34,7 +34,7 @@ For each account in account service collection, get the account collection.
 
 ::
 
-For the requested account to modify, add the requested fields and value.
+For the requested account to modify, add the requested fields and value from the arguments passed.
 
 ::
 
