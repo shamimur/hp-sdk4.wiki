@@ -1,4 +1,4 @@
-It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in Writing the First Test section as arguments.
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in `Writing the First Test <Writing-the-First-Test>`_ section.
 
 Example 12: Create, use, delete a user session
 ==============================================
