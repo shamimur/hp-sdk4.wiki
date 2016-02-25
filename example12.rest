@@ -29,3 +29,30 @@ Sent a POST request to the uri '/rest/v1/Sessions' with the created session dict
   assert status == 201
   
 ::
+
+Get the session uri, session key from the response header. ILO returns lower case header names though HTTP headers are case insensitive.
+
+::
+
+    session_uri = headers['location']
+    session_uri = urlparse.urlparse(session_uri).path
+    print '\tSession ' + session_uri + ' created'
+    x_auth_token = headers['x-auth-token']
+
+::
+
+Add the session key retrieved from response header to request header. Send a GET request to the session uri.
+
+::
+
+    request_headers = {'X-Auth-Token': x_auth_token}
+    status, headers, session = rest_get(restobj, session_uri, request_headers)
+    assert status == 200
+    print ('\tLogged in from IP ' + session['Oem']['Hp']['UserIP'] + ' using '
+           'session token ' + x_auth_token)
+
+::
+
+
+
+ 
