@@ -59,6 +59,8 @@ Examples:
 * `Example 16: set server asset tag <example16>`_
 * `Example 17: reset iLO <example17>`_
 * `Example 18: get iLO NIC <example18>`_
+* `Example 19: set iLO NIC active <example19>`_
+
 
  
 
