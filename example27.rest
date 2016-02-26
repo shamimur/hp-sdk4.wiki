@@ -33,9 +33,8 @@ For each manager in the collection get the DateTimeService collection.
 
 ::
 
-  status, headers, datetime = rest_get( restobj, 
-                                      manager['Oem']['Hp']['links']['DateTimeService']['href'],
-                                      None)
+  status, headers, datetime = rest_get( restobj, manager['Oem']['Hp']['links']
+                                        ['DateTimeService']['href'], None)
 
        
 ::
