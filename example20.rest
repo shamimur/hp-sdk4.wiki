@@ -50,6 +50,7 @@ Next get the log collection incuding the Integrated Management Log link through 
        
     for status, headers, log, memberuri in collection(restobj, host, logsuri, None, login_account,
                                                       login_password):
+
 ::
 
 From the collection response find the IML entires uri.
