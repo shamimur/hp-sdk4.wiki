@@ -16,7 +16,7 @@ The **collection** method is a generator function that returns collection member
 ::
 
 
-     for status, headers, registryptr, memberuri in collection(restobj, host,'/rest/v1/Registries', 
+   for status, headers, registryptr, memberuri in collection(restobj, host,'/rest/v1/Registries', 
                                                           None,login_account, login_password):
 
 ::
@@ -25,7 +25,8 @@ Expected schema file type is verified against  version 0 and 1.
 
 ::
 
-           assert (get_type(registryptr) == 'SchemaFile.0' or get_type(registryptr) == 'SchemaFile.1')
+           assert (get_type(registryptr) == 'SchemaFile.0' or get_type(registryptr) ==
+                  'SchemaFile.1')
 
 ::
 
@@ -42,12 +43,12 @@ Get the schema with the requested registry prefix through GET  request.
 
 ::
 
-        status, headers, schema = rest_get(restobj, extref_uri, None)
+        status, headers, registry = rest_get(restobj, extref_uri, None)
         if status == 200:
-           print '\tFound ' + schema_prefix + ' at ' + extref_uri
-           return extref_uri, schema
+           print '\tFound ' + registry_prefix + ' at ' + extref_uri
+           return extref_uri, registry
         else:
-           print '\t' + schema_prefix + ' not found at ' + extref_uri
+           print '\t' + registry_prefix + ' not found at ' + extref_uri
            return None, None
 
 ::
