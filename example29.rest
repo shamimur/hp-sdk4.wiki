@@ -16,7 +16,7 @@ The **collection** method is a generator function that returns collection member
 ::
 
 
-   for status, headers, chassis, memberuri in collection(restobj, host,'/rest/v1/Chassis', 
+  for status, headers, chassis, memberuri in collection(restobj, host,'/rest/v1/Chassis', 
                                                         None, login_account, login_password):
 
 ::
