@@ -7,7 +7,8 @@ The method **ex29_get_powermetrics_average** takes an instance of rest object , 
 
 ::
 
-  def ex29_get_powermetrics_average(restobj, host, login_account, login_password):
+  def ex29_get_powermetrics_average(restobj, host, 
+                                    login_account, login_password):
 
 ::
 
