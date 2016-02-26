@@ -1,0 +1,85 @@
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned `Writing the First Test <Writing-the-First-Test>`_ section.
+
+Example 24: configure SNMP
+==========================
+
+The method **ex24_configure_snmp** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password, and active flag as arguments.
+
+::
+
+  def ex24_configure_snmp(restobj, host, login_account, login_password,
+                        snmp_mode, snmp_alerts):
+
+::
+
+The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Managers' and it yields the inline items if present else yields the member links for each manager in the systems collection at /rest/v1/Managers. 
+
+::
+
+
+     for status, headers, manager, memberuri in collection(restobj, host,'/rest/v1/Managers', 
+                                                          None,login_account, login_password):
+
+::
+
+Expected manager type is verified against  version 0 and 1 as version 1.0 will release soon.
+
+::
+
+           assert (get_type(manager) == 'Manager.0' or get_type(manager) == 'Manager.1')
+
+::
+
+For each of the manager get the network service resource.
+
+::
+
+        status, headers, network_service = rest_get(
+            restobj, manager['links']['NetworkService']['href'], None)
+
+::
+
+Check the Manager Network Service type
+
+::
+        assert (get_type(network_service) == 'ManagerNetworkService.0' or
+                get_type(network_service) == 'ManagerNetworkService.1')
+
+::
+
+Get the SNMP service resource.
+
+::
+
+        if 'SNMPService' not in network_service['links']:
+            print '\tSNMPService not found in manager network service links'
+            continue
+
+        status, headers, snmp_service = rest_get(
+            restobj, network_service['links']['SNMPService']['href'], None)
+       
+::
+
+Prepare the request body for SNMP alerts
+
+::
+
+  config = {'Mode': snmp_mode, 'AlertsEnabled': snmp_alerts}
+
+::
+
+Perform the PATCH request.
+
+::
+
+ print ('PATCH ' + json.dumps(config) + ' to ' +
+               network_service['links']['SNMPService']['href'])
+        status, headers, response = rest_patch(
+            restobj, network_service['links']['SNMPService']['href'], config)
+        print_extended_error(response)
+        assert status == 200
+
+::
+
+
+ 
