@@ -3,7 +3,7 @@ It is assumed that a rest/redfish object has been created and a login session ha
 Example 27: Set iLO time zone
 =============================
 
-The method **ex27_set_ilo_timezone** takes an instance of rest object , iLO host/ ip address,time zone, iLO login user name, iLO login password, and active flag as arguments. The method only works if iLO is not configured to take the time settings from DHCP v4 or v6.
+The method **ex27_set_ilo_timezone** takes an instance of rest object , iLO host/ ip address, expected time zone, iLO login user name, iLO login password, and active flag as arguments. The method only works if iLO is not configured to take the time settings from DHCP v4 or v6.
 
 ::
 
