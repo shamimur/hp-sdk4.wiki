@@ -70,5 +70,6 @@ For the IML entries link get collection and print log entry.
  for status, headers, log_entry, log_entry_uri in collection(restobj, host, 
                                                            entries_collection_uri, None,
                                                            login_account, login_password):
-         print (log_entry['Severity'] + ': Class ' + str(log_entry['Oem']['Hp']['Class']) +
-                ' / Code ' + str(log_entry['Oem']['Hp']['Code']) + ':\t' + log_entry['Message'])
+         print (log_entry['Severity'] + ': Class ' + str(log_entry['Oem']['Hp']['Class'])
+                + ' / Code ' + str(log_entry['Oem']['Hp']['Code']) + ':\t' + 
+                log_entry['Message'])
