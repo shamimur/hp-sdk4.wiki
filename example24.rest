@@ -56,8 +56,8 @@ Get the SNMP service resource.
             print '\tSNMPService not found in manager network service links'
             continue
 
-        status, headers, snmp_service = rest_get(
-            restobj, network_service['links']['SNMPService']['href'], None)
+        status, headers, snmp_service = rest_get( restobj, network_service['links']
+            ['SNMPService']['href'], None)
        
 ::
 
