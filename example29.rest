@@ -21,7 +21,7 @@ The **collection** method is a generator function that returns collection member
 
 ::
 
-Expected chassis type is verified against  version 0 and 1 as version 1.0 will release soon.
+Expected chassis type is verified against  version 0 and 1.
 
 ::
 
