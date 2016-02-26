@@ -39,7 +39,7 @@ For each of the manager get the network service resource.
 
 ::
 
-Check the Manager Network Service type
+  Check the Manager Network Service type
 
 ::
         assert (get_type(network_service) == 'ManagerNetworkService.0' or
