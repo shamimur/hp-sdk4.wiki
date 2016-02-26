@@ -66,6 +66,8 @@ Examples:
 * `Example 23: clear iLO Event Log <example23>`_
 * `Example 24: configure SNMP <example24>`_
 * `Example 25: get schema <example25>`_
+* `Example 26: get registry <example26>`_
+
 
 
 
