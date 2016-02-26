@@ -47,7 +47,7 @@ Print the power metrics average.
              print ('\tPowerMetrics resource does not contain '
                    '"AverageConsumedWatts" or "IntervalInMin" property')
         else:
-            print ('\t' + chassis['Model'] + ' AverageConsumedWatts = ' +
+             print ('\t' + chassis['Model'] + ' AverageConsumedWatts = ' +
                    str(pwrmetric['PowerMetrics']['AverageConsumedWatts']) +
                    ' watts over a ' + str(pwrmetric['PowerMetrics']['IntervalInMin']) + 
                    ' minute' ' moving average')      
