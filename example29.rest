@@ -8,6 +8,7 @@ The method **ex29_get_powermetrics_average** takes an instance of rest object , 
 ::
 
   def ex29_get_powermetrics_average(restobj, host, login_account, login_password):
+
 ::
 
 The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Chassis' and it yields the inline items if present else yields the member links for each manager in the systems collection at /rest/v1/Chassis. 
