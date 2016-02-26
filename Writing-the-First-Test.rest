@@ -64,6 +64,7 @@ Examples:
 * `Example 21: dump iLO Event Log <example21>`_
 * `Example 22: clear Integrated Management Log <example22>`_
 * `Example 23: clear iLO Event Log <example23>`_
+* `Example 24: configure SNMP <example24>`_
 
 
 
