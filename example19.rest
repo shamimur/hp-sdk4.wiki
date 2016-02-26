@@ -28,7 +28,7 @@ Expected manager type is verified against  version 0 and 1 as version 1.0 will r
 
 ::
 
-For each manager in manager collection new collection response is collected for member links ethernet NIC uri.
+For each manager in manager collection get the ethernet interfaces collection for member links ethernet NIC uri.
 
 ::
 
@@ -49,15 +49,58 @@ Expected network interface type is verified against  interface 0 and 1.
 
 ::
 
-Return the nic collection and uri information.
+Check for dedicated vs. shared NIC without assuming the order or URIs in the NICs collection.
 
 ::
 
-            if get_active and nic['Status']['State'] == 'Enabled':
-                # this is the active NIC
-                return memberuri, nic
-            elif get_active == False and nic['Status']['State'] == 'Disabled':
-                # this is the inactive NIC
-                return memberuri, nic
+           try:
+                if (nic['Oem']['Hp']['SupportsFlexibleLOM'] == True and
+                        shared_nic == True):
+                    # this is the shared NIC
+                    selected_nic_uri = memberuri
+                    break
+            except KeyError:
+                pass
+            try:
+                if (nic['Oem']['Hp']['SupportsLOM'] == True and
+                        shared_nic == True):
+                    # this is the shared NIC
+                    selected_nic_uri = memberuri
+                    break
+            except KeyError:
+                pass
+
+            if not shared_nic:
+                selected_nic_uri = memberuri
+                break
+            elif not selected_nic_uri:
+                print '\tShared NIC is not supported'
+                break
 
 ::
+
+To set active the  desired NIC found  prepare the PATCH request body.
+
+::
+
+         if selected_nic_uri:
+             request = {'Oem': {'Hp': {'NICEnabled': True}}}
+::
+
+
+Next PATCH request to enable the NIC is performed.
+
+
+::
+
+         print 'PATCH ' + json.dumps(request) + ' to ' + memberuri
+            status, headers, response = rest_patch(restobj, selected_nic_uri,request)
+            print_extended_error(response)
+
+::
+
+
+
+
+
+ 
