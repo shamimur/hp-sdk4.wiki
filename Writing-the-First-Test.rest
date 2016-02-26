@@ -69,6 +69,7 @@ Examples:
 * `Example 26: get registry <example26>`_
 * `Example 27: set iLO time zone <example27>`_
 * `Example 28: set iLO NTP servers <example28>`_
+* `Example 29: get power metrics average <example29>`_
 
 
 
