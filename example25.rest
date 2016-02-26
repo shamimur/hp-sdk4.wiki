@@ -29,7 +29,7 @@ Expected schema file type is verified against  version 0 and 1.
 
 ::
 
-For each of schema in the collection find the link for the schema prefix that is requested. Please note that this is an extref rather than an href because the actual schemas lie outside the data model.
+For each schema in the collection find the link for the schema prefix that is requested. Please note that this is an extref rather than an href because the actual schemas lie outside the data model.
 
 ::
 
