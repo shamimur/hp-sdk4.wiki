@@ -38,7 +38,7 @@ For each registries in the collection find the link for the registry prefix that
                 extref_uri = location['Uri']['extref']
 ::
 
-Get the schema with the requested schema prefix through GET  request.
+Get the schema with the requested registry prefix through GET  request.
 
 ::
 
