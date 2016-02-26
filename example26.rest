@@ -16,8 +16,9 @@ The **collection** method is a generator function that returns collection member
 ::
 
 
-   for status, headers, registryptr, memberuri in collection(restobj, host,'/rest/v1/Registries', 
-                                                          None,login_account, login_password):
+   for status, headers, registryptr, memberuri in collection(restobj, host,
+                                                            '/rest/v1/Registries', None, 
+                                                            login_account, login_password):
 
 ::
 
