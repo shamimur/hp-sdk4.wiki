@@ -3,7 +3,7 @@ It is assumed that a rest/redfish object has been created and a login session ha
 Example 25: Get schema
 ======================
 
-The method **ex25_get_schema** takes an instance of rest object , iLO host/ ip address,  iLO login user name. iLO login password and schema prefix as arguments.
+The method **ex25_get_schema** takes an instance of rest object , iLO host/ ip address, iLO login user name, iLO login password and schema prefix as arguments.
 
 ::
 
