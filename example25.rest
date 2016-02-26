@@ -39,7 +39,7 @@ For each schema in the collection find the link for the schema prefix that is re
 
 ::
 
-Get the schema for the reuqested schema prefix through GET  request.
+Get the schema with the requested schema prefix through GET  request.
 
 ::
 
