@@ -43,7 +43,7 @@ Prepare the request body with NTP server list provided and perform a PATCH reque
 
 ::
 
-  request = {'StaticNTPServers': ntp_servers}
+        request = {'StaticNTPServers': ntp_servers}
         print ('PATCH ' + json.dumps(request) + ' to ' +
                manager['Oem']['Hp']['links']['DateTimeService']['href'])
         status, headers, response = rest_patch(
