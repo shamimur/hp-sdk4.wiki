@@ -61,6 +61,9 @@ Examples:
 * `Example 18: get iLO NIC <example18>`_
 * `Example 19: set iLO NIC active <example19>`_
 * `Example 20: dump Integrated Management Log <example20>`_
+* `Example 20: dump iLO Event Log <example21>`_
+* `Example 20: clear Integrated Management Log <example22>`_
+
 
 
  
