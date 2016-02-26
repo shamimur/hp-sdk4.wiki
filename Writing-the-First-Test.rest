@@ -68,6 +68,7 @@ Examples:
 * `Example 25: get schema <example25>`_
 * `Example 26: get registry <example26>`_
 * `Example 27: set iLO time zone <example27>`_
+* `Example 28: set iLO NTP servers <example28>`_
 
 
 
