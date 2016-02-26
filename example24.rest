@@ -73,7 +73,7 @@ Perform the PATCH request.
 
 ::
 
- print ('PATCH ' + json.dumps(config) + ' to ' +
+        print ('PATCH ' + json.dumps(config) + ' to ' +
                network_service['links']['SNMPService']['href'])
         status, headers, response = rest_patch(
             restobj, network_service['links']['SNMPService']['href'], config)
