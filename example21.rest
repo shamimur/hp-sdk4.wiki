@@ -1,6 +1,6 @@
 It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned `Writing the First Test <Writing-the-First-Test>`_ section.
 
-Example 18: Get iLO Event Log
+Example 21: Get iLO Event Log
 =============================
 
 The method **ex21_dump_ilo_event_log** takes an instance of rest object , iLO host/ ip address,  iLO login user name, iLO login password, and active flag as arguments.
@@ -28,3 +28,42 @@ Expected manager type is verified against  version 0 and 1 as version 1.0 will r
            assert (get_type(manager) == 'Manager.0' or get_type(manager) == 'Manager.1')
 
 ::
+
+Log Service uri  gets retrieved from the collection.
+
+::
+
+        if 'Logs' not in manager['links']:
+            print '\tLogs not available on manager resource'
+            return
+        logsuri = manager['links']['Logs']['href']
+
+::
+
+Next get the log collection  through a GET request using the collection method.
+
+::
+       
+    for status, headers, log, memberuri in collection(restobj, host, logsuri, None, 
+                                                      login_account, login_password):
+
+::
+
+From the collection response find the Log Event entires uri.
+
+::
+
+            entries_collection_array = log['links']['Entries']
+            for entries_collection in entries_collection_array:
+                entries_collection_uri = entries_collection['href']
+
+::
+
+For the IEL entries link get collection and print log entry.
+
+::
+
+ for status, headers, log_entry, log_entry_uri in collection(restobj, host, 
+                                                           entries_collection_uri, None,
+                                                           login_account, login_password):
+    print ( log_entry['Message'])
