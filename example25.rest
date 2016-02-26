@@ -1,0 +1,55 @@
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned `Writing the First Test <Writing-the-First-Test>`_ section.
+
+Example 25: get schema
+======================
+
+The method **ex25_get_schema** takes an instance of rest object , iLO host/ ip address,  iLO login user name. iLO login password and schema prefix as arguments.
+
+::
+
+  def ex25_get_schema(restobj, host, login_account, login_password,schema_prefix):
+
+::
+
+The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Schemas' and it yields the inline items if present else yields the member links for each manager in the systems collection at /rest/v1/Schemas. 
+
+::
+
+
+     for status, headers, schemaptr, memberuri in collection(restobj, host,'/rest/v1/Schemas', 
+                                                          None,login_account, login_password):
+
+::
+
+Expected schema file type is verified against  version 0 and 1.
+
+::
+
+           assert (get_type(schemaptr) == 'SchemaFile.0' or get_type(schemaptr) == 'SchemaFile.1')
+
+::
+
+For each of schema in the collection find the link for the schema prefix that is requested. Please note that this is an extref rather than an href because the actual schemas lie outside the data model.
+
+::
+
+        if schemaptr['Schema'].startswith(schema_prefix):
+           for location in schemaptr['Location']:
+               extref_uri = location['Uri']['extref']
+
+::
+
+Get the schema for the reuqested schema prefix through GET  request.
+
+::
+
+        status, headers, schema = rest_get(restobj, extref_uri, None)
+        if status == 200:
+           print '\tFound ' + schema_prefix + ' at ' + extref_uri
+           return extref_uri, schema
+        else:
+           print '\t' + schema_prefix + ' not found at ' + extref_uri
+           return None, None
+
+::
+
