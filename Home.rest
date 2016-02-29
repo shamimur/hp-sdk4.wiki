@@ -1,7 +1,7 @@
-Rest SDK Acceptance Testing Framework
-=====================================
+HP Rest SDK API
+===============
 
-Rest SDK is a Behaviour-Driven-Development-style tool written in Python that aims to make it easier to write automated acceptance tests. It improves the readability of those tests by using a structured natural language – and a simple mechanism to extend this language – so that both developers and customers can collaborate and understand what the tests do. Go to the `overview <wiki/Overview>`_ section for more details.
+HP RESTful API for iLO is a RESTful application programming interface for the management of iLO and iLO Chassis Manager based HP servers. REST (Representational State Transfer) is a web based software architectural style consisting a set of constraints that focus on a system's resource. HP REST SDK performs the basic HTTP operations GET, POST, PUT, PATCH and DELETE on resources using the HATEOS (Hypermedia as the Engine of Application) REST architecture. The API allows the clients to manage and interact with iLO through a fixed URL and several URIs. Go to the `overview <wiki/Overview>`_ section for more details.
 
 
 Documentation
