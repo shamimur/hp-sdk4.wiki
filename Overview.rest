@@ -29,7 +29,7 @@ the resource locally, but until a PATCH or POST is made, the resource, as known 
 manager, is not changed.
 
 +------------------------+---------------------------------+-----------------------------------------------------------+
-| Operation              | HTTP Verb                       | Description                                               |
+|Operation               |HTTP Verb                        |Description                                               |
 +========================+=================================+===========================================================+
 | Create                 | POST resource URI (payload =    | Create new resources. A synchronous POST returns the newly|         
 |                        | resource data)                  | created resource.                                         |
