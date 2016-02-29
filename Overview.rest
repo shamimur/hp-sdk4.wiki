@@ -20,4 +20,12 @@ model is designed to self-describe the service’s capabilities to the client an
 designed in from the start.
 
 
+Resource operations
+===================
+
+RESTful APIs are stateless. The resource manager maintains the resource state that is reported as
+the resource representation. The client maintains the application state and the client might manipulate
+the resource locally, but until a PATCH or POST is made, the resource, as known by the resource
+manager, is not changed.
+
 
