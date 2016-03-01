@@ -76,7 +76,7 @@ For a successful POST response status, get the new account uri from the response
 
 ::
 
-Get the new account resource through a GET request. it is possible that a future version of iLO will
+Get the new account resource through a GET request. It is possible that a future version of iLO will
 simply return the new account resource in the create response.
 
 ::
