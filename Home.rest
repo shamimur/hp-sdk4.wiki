@@ -13,8 +13,8 @@ Documentation
 * `Writing the First Test <wiki/Writing-the-First-Test>`_
 * `Running the First Test <wiki/Running-the-First-Test>`_
 * `Examples <wiki/Examples>`_
-  * `Example 29: get power metrics average <wiki/example29>`_
-  * `Example 2: reset the server <wiki/example2>`_
+  * `Example 29: get power metrics average <example29>`_
+  * `Example 2: reset the server <example2>`_
 * `Quick Start <wiki/Quick-Start>`_
 
 
