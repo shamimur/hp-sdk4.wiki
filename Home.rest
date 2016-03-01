@@ -13,8 +13,7 @@ Documentation
 * `Running the First Test <wiki/Running-the-First-Test>`_
 * `Quick Start <wiki/Quick-Start>`_
 * `Examples <wiki/Examples>`_
-   * `Example 29: get power metrics average <wiki/example29>`_
-   * `Example 2: reset the server <wiki/example2>`_
+  
 
 Mailing list
 -------------
