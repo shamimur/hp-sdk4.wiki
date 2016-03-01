@@ -5,7 +5,7 @@ Example 6: Change temporary boot order
 
 This is an example from HpRestfulApiExamples.py that can be used to change system boot order.
 
-The method **ex6_change_temporary_boot_order** takes an instance of rest object , iLO host/ ip address, boot target,  iLO user name, password and bios password as arguments.
+The method **ex6_change_temporary_boot_order** takes an instance of rest object , iLO host/ ip address, boot target,  iLO user name and iLO password as arguments.
 
 
 ::
