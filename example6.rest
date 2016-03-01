@@ -41,8 +41,6 @@ If the requested boot target is a valid one, set up the PATCH request body
 ::
 
    if boottarget in system['Boot']['BootSourceOverrideSupported']:
-
-            # build a PATCH payload to change to the requested boot target
             boot = dict()
             boot['Boot'] = dict()
             boot['Boot']['BootSourceOverrideTarget'] = boottarget
