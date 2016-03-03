@@ -62,7 +62,7 @@ Installing HP REST SDK from source
 Using SVN (Subversion)
 ----------------------
 
-Assuming that SVN is already installed in your system and it is already in System Path, execute the following command to checkout the HP Rest SDK.
+Assuming that SVN is already installed in your system and it is already in System Path, execute the following command from the directory where you want to copy the source.
 
 ::
 
