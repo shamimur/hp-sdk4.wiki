@@ -70,7 +70,7 @@ Assuming that SVN is already installed in your system and it is already in Syste
 ::
 
 Building and installing HP REST SDK
-===================================
+-----------------------------------
 
 First download the hp-sdk.zip file from the github  by following  `Downloading the Code <Downloading-the-Code>`_ section.
 
