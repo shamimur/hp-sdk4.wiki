@@ -73,11 +73,11 @@ Assuming that SVN is already installed in your system and it is already in Syste
 Using GIT
 ---------
 
-Assuming that SVN is already installed in your system and it is already in System Path, execute the following command to check out the HP Rest SDK.
+Execute the following command from the directory where you want to copy the source.
 
 ::
 
-  svn checkout https://github.com/shamimur/hp-sdk4.git
+  git clone https://github.com/shamimur/hp-sdk4.git
   
 ::
 
