@@ -55,11 +55,11 @@ Next read the README file to figure out the installation process, a typical inst
 ::
 
 Installing HP REST SDK from source
-==================================
+----------------------------------
 
 
 Using SVN (Subversion):
------------------------
+=======================
 
 Assuming that SVN is already installed in your system and it is already in System Path, execute the following command to checkout the HP Rest SDK.
 
@@ -70,7 +70,8 @@ Assuming that SVN is already installed in your system and it is already in Syste
 ::
 
 Building and installing HP REST SDK
------------------------------------
+===================================
+
 First download the hp-sdk.zip file from the github  by following  `Downloading the Code <Downloading-the-Code>`_ section.
 
 Next unzip hp-sdk.zip file to hp-sdk directory and from the command prompt go to the directory.
