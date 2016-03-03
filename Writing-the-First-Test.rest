@@ -38,7 +38,7 @@ Once the rest object instance is created followed by the session initialization,
 HpRedfishExamples.py module  follows similar object creation pattern with related changes like  the default prefix  '/redfish/v1' and **redfish_client()**  method that returns an instance of the Redfish client.
 
 
-`Examples <wiki/Examples>`_
+Please look into the `examples <wiki/Examples>`_ for more details.
 
 
 
