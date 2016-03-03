@@ -70,7 +70,16 @@ Assuming that SVN is already installed in your system and it is already in Syste
   
 ::
 
+Using GIT
+---------
 
+Assuming that SVN is already installed in your system and it is already in System Path, execute the following command to check out the HP Rest SDK.
+
+::
+
+  svn checkout https://github.com/shamimur/hp-sdk4.git
+  
+::
 
 
 
