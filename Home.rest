@@ -11,7 +11,7 @@ Documentation
 * `Downloading the Code <wiki/Downloading-the-Code>`_
 * `Writing the First Test <wiki/Writing-the-First-Test>`_
 * `Running the First Test <wiki/Running-the-First-Test>`_
-* `Quick Start <wiki/Quick-Start>`_
+* `Frequently Asked Questions <wiki/Frequently-Asked-Questions>`_
 * `Examples <wiki/Examples>`_
   
 
