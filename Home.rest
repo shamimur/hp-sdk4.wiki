@@ -10,7 +10,6 @@ Documentation
 * `Installation Guide <wiki/Installation-Guide>`_
 * `Downloading the Code <wiki/Downloading-the-Code>`_
 * `Writing the First Test <wiki/Writing-the-First-Test>`_
-* `Running the First Test <wiki/Running-the-First-Test>`_
 * `Frequently Asked Questions <wiki/Frequently-Asked-Questions>`_
 * `Examples <wiki/Examples>`_
   
