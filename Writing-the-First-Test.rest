@@ -35,7 +35,35 @@ Next the rest object's **login** method is called to initiate a rest session. Th
 
 Once the rest object instance is created followed by the session initialization, the rest object is returned. Please remember to call  **logout** method once the session is completed.
 
-HpRedfishExamples.py module  follows similar object creation pattern with related changes like  the default prefix  '/redfish/v1' and **redfish_client**  method that returns an instance of the Redfish client.
+Create a Redfish Object
+---------------------
+
+Just like Rest object,  a Redfisht object instance in HpRedfishApiExamples.py  is created by calling the **create_object** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
+
+::
+
+   REST_OBJ = create_object(ILO_HOST, ILO_ACCOUNT, ILO_PASSWORD)
+
+::
+
+The create_object method calls the **redfish_client** method (provided by API) which  creates  an instance of Redfish object. 
+
+
+::
+
+  def create_object(host, login_account, login_password):
+      restobj = redfish_client(base_url=host,username=login_account, password=login_password, 
+                            default_prefix='/redfish/v1')  
+      restobj.login(auth="session")
+      return restobj
+
+::
+
+The **redfish_client** method returns an instance of the Redfish client and takes as parameters iLO hostname/ ip address, user name, password, default rest prefix ('/redfish/v1'), system bios password (default None), session key(default None), and boolean is_redfish(default true).
+
+Next the rest object's **login** method is called to initiate a rest session. The parameters for the login method are iLO user name, password and login type( default is Basic authentication). For "session" login, a session key is generated through a rest request.
+
+Once the rest object instance is created followed by the session initialization, the rest object is returned. Please remember to call  **logout** method once the session is completed.
 
 
 Please look into the `examples <Examples>`_ for more details on how to perform certain iLO tasks through Restful requests using scripts.
