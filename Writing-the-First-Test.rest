@@ -52,8 +52,8 @@ The create_object method calls the **redfish_client** method (provided by API) w
 ::
 
   def create_object(host, login_account, login_password):
-      restobj = redfish_client(base_url=host,username=login_account, password=login_password, 
-                               default_prefix='/redfish/v1')  
+      restobj = redfish_client(base_url=host,username=login_account, 
+                               password=login_password, default_prefix='/redfish/v1')  
       restobj.login(auth="session")
       return restobj
 
