@@ -59,7 +59,9 @@ The create_object method calls the **redfish_client** method (provided by API) w
 
 ::
 
-The **redfish_client** method returns an instance of the Redfish client and takes as parameters iLO hostname/ ip address, user name, password, default redfish prefix ('**/redfish/v1**'), system bios password (default None), session key(default None), and boolean is_redfish(default true).
+The **redfish_client** method returns an instance of the Redfish client and takes as parameters iLO hostname/ ip address, user name, password, default redfish prefix ('**/redfish/v1**'), system bios password (default None), session key(default |None), and boolean is_redfish(default true).
+|
+|
 
 
 
