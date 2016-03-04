@@ -3,6 +3,5 @@
 * `Installation Guide <Installation-Guide>`_
 * `Downloading the Code <Downloading-the-Code>`_
 * `Writing the First Test <Writing-the-First-Test>`_
-* `Running the First Test <Running-the-First-Test>`_
-* `Frequently Asked Questions <Frequently-Asked-Questions>`_
 * `Examples <Examples>`_
+* `Frequently Asked Questions <Frequently-Asked-Questions>`_
