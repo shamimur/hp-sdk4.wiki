@@ -29,7 +29,7 @@ The create_object method calls the rest_client method (provided by API) which  c
 
 ::
 
-The **rest_client** method returns an instance of the Restful client and takes as parameters iLO hostname/ ip address, user name, password, default rest prefix ('/rest/v1'), system bios password (default None), session key(default None), and boolean is_redfish(default false).
+The **rest_client** method returns an instance of the Restful client and takes as parameters iLO hostname/ ip address, user name, password, default rest prefix ('**/rest/v1**'), system bios password (default None), session key(default None), and boolean is_redfish(default false).
 
 Next the rest object's **login** method is called to initiate a rest session. The parameters for the login method are iLO user name, password and login type( default is Basic authentication). For "session" login, a session key is generated through a rest request.
 
@@ -59,11 +59,9 @@ The create_object method calls the **redfish_client** method (provided by API) w
 
 ::
 
-The **redfish_client** method returns an instance of the Redfish client and takes as parameters iLO hostname/ ip address, user name, password, default rest prefix ('/redfish/v1'), system bios password (default None), session key(default None), and boolean is_redfish(default true).
+The **redfish_client** method returns an instance of the Redfish client and takes as parameters iLO hostname/ ip address, user name, password, default rest prefix ('**/redfish/v1**'), system bios password (default None), session key(default None), and boolean is_redfish(default true).
 
-Next the rest object's **login** method is called to initiate a rest session. The parameters for the login method are iLO user name, password and login type( default is Basic authentication). For "session" login, a session key is generated through a rest request.
 
-Once the rest object instance is created followed by the session initialization, the rest object is returned. Please remember to call  **logout** method once the session is completed.
 
 
 Please look into the `examples <Examples>`_ for more details on how to perform certain iLO tasks through Restful requests using scripts.
