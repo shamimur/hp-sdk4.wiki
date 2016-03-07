@@ -8,7 +8,7 @@ Examples
 * `Example 5: change UEFI boot order <Change-UEFI-boot-order>`_
 * `Example 6: change temporary boot order <Change-temporary-boot-order>`_
 * `Example 7: find iLO mac address <Find-iLO-mac-address>`_
-* `Example 8: add iLO user account <example8>`_
+* `Example 8: add iLO user account <Add-iLO-user-account>`_
 * `Example 9: modify iLO user account <example9>`_
 * `Example 10: remove an iLO user account <example10>`_
 * `Example 11: dump iLO NIC state <example11>`_
