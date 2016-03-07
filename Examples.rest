@@ -10,7 +10,7 @@ Examples
 * `Example 7: find iLO mac address <Find-iLO-mac-address>`_
 * `Example 8: add iLO user account <Add-iLO-user-account>`_
 * `Example 9: modify iLO user account <Modify-iLO-user-account>`_
-* `Example 10: remove an iLO user account <example10>`_
+* `Example 10: remove an iLO user account <Remove-iLO-user-account>`_
 * `Example 11: dump iLO NIC state <example11>`_
 * `Example 12: create, use and delete user session <example12>`_
 * `Example 13: set UID led <example13>`_
