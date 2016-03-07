@@ -19,7 +19,7 @@ Examples
 * `Example 16: set server asset tag <Set-server-asset-tag>`_
 * `Example 17: reset iLO <Reset-iLO>`_
 * `Example 18: get iLO NIC <Get-iLO-NIC>`_
-* `Example 19: set iLO NIC active <example19>`_
+* `Example 19: set iLO NIC active <Set-iLO-NIC-active>`_
 * `Example 20: dump Integrated Management Log <example20>`_
 * `Example 21: dump iLO Event Log <example21>`_
 * `Example 22: clear Integrated Management Log <example22>`_
