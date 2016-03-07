@@ -11,7 +11,7 @@ Examples
 * `Example 8: add iLO user account <Add-iLO-user-account>`_
 * `Example 9: modify iLO user account <Modify-iLO-user-account>`_
 * `Example 10: remove an iLO user account <Remove-iLO-user-account>`_
-* `Example 11: dump iLO NIC state <example11>`_
+* `Example 11: dump iLO NIC state <Dump-iLO-NIC-state>`_
 * `Example 12: create, use and delete user session <example12>`_
 * `Example 13: set UID led <example13>`_
 * `Example 14: get computer details <example14>`_
