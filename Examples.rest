@@ -21,7 +21,7 @@ Examples
 * `Example 18: get iLO NIC <Get-iLO-NIC>`_
 * `Example 19: set iLO NIC active <Set-iLO-NIC-active>`_
 * `Example 20: dump Integrated Management Log <Dump-Integrated-Management-Log>`_
-* `Example 21: dump iLO Event Log <example21>`_
+* `Example 21: dump iLO Event Log <Get-iLO-Event-Log>`_
 * `Example 22: clear Integrated Management Log <example22>`_
 * `Example 23: clear iLO Event Log <example23>`_
 * `Example 24: configure SNMP <example24>`_
