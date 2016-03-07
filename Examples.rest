@@ -4,7 +4,7 @@ Examples
 * `Example 1: change server bios settings <change-bios-setting>`_
 * `Example 2: reset the server <Reset-server>`_
 * `Example 3: enable secure boot <Enable-secure-boot>`_
-* `Example 4: revert to default bios settings <Revert-to-sedault-BIOS-setting>`_
+* `Example 4: revert to default bios settings <Revert-to-default-BIOS-setting>`_
 * `Example 5: change UEFI boot order <example5>`_
 * `Example 6: change temporary boot order <example6>`_
 * `Example 7: find iLO mac address <example7>`_
