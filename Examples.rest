@@ -18,7 +18,7 @@ Examples
 * `Example 15: mount virtual media ISO <Mount-virtual-media-ISO>`_
 * `Example 16: set server asset tag <Set-server-asset-tag>`_
 * `Example 17: reset iLO <Reset-iLO>`_
-* `Example 18: get iLO NIC <example18>`_
+* `Example 18: get iLO NIC <Get-iLO-NIC>`_
 * `Example 19: set iLO NIC active <example19>`_
 * `Example 20: dump Integrated Management Log <example20>`_
 * `Example 21: dump iLO Event Log <example21>`_
