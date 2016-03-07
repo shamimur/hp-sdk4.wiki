@@ -14,7 +14,7 @@ Examples
 * `Example 11: dump iLO NIC state <Dump-iLO-NIC-state>`_
 * `Example 12: create, use and delete user session <Create-use-delete-user-session>`_
 * `Example 13: set UID led <Set-UID-LED>`_
-* `Example 14: get computer details <example14>`_
+* `Example 14: get computer details <Get-computer-details>`_
 * `Example 15: mount virtual media ISO <example15>`_
 * `Example 16: set server asset tag <example16>`_
 * `Example 17: reset iLO <example17>`_
