@@ -25,7 +25,7 @@ Examples
 * `Example 22: clear Integrated Management Log <Clear-Integrated-Management-Log>`_
 * `Example 23: clear iLO Event Log <Clear-iLO-Event-Log>`_
 * `Example 24: configure SNMP <Configure-SNMP>`_
-* `Example 25: get schema <example25>`_
+* `Example 25: get schema <Get-schema>`_
 * `Example 26: get registry <example26>`_
 * `Example 27: set iLO time zone <example27>`_
 * `Example 28: set iLO NTP servers <example28>`_
