@@ -23,7 +23,7 @@ Examples
 * `Example 20: dump Integrated Management Log <Dump-Integrated-Management-Log>`_
 * `Example 21: dump iLO Event Log <Get-iLO-Event-Log>`_
 * `Example 22: clear Integrated Management Log <Clear-Integrated-Management-Log>`_
-* `Example 23: clear iLO Event Log <example23>`_
+* `Example 23: clear iLO Event Log <Clear-iLO-Event-Log>`_
 * `Example 24: configure SNMP <example24>`_
 * `Example 25: get schema <example25>`_
 * `Example 26: get registry <example26>`_
