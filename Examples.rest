@@ -29,4 +29,4 @@ Examples
 * `Example 26: get registry <Get-registry>`_
 * `Example 27: set iLO time zone <Set-iLO-time-zone>`_
 * `Example 28: set iLO NTP servers <Set-iLO-NTP-servers>`_
-* `Example 29: get power metrics average <example29>`_
+* `Example 29: get power metrics average <Get-power-metrics-average>`_
