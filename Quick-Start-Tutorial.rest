@@ -1,7 +1,7 @@
-Overall SDK Structure
+Overall Test Structure
 ======================
 
-The best way to learn about the SDK structure and scripts is to look at the examples in HpRestfulApiExamples.py and HpRedfishApiExamples.py.
+The best way to learn about the SDK test structure and scripts is to look at the examples in HpRestfulApiExamples.py and HpRedfishApiExamples.py.
 
 The very first thing that needs to be done for a restful request is to create a rest object.
 
@@ -29,11 +29,17 @@ The create_object method calls the **redfish_client** method (provided by API) w
 
 ::
 
+The **redfish_client** method returns an instance of the Restful client and takes as parameters iLO hostname/ ip address, user name, password, default rest prefix ('**/redfish/v1**'), system bios password (default None), session key(default None), and boolean is_redfish(default false).
+
+Next the rest object's **login** method is called to initiate a rest session. The parameters for the login method are iLO user name, password and login type( default is Basic authentication). For "session" login, a session key is generated through a rest request.
+
+Once the rest object instance is created followed by the session initialization, the rest object is returned. Please remember to call  **logout** method once the session is completed.
+
 
 Create a Rest Object
 ---------------------
 
-In HpRestfulApiExamples.py module,  a rest object instance is created by calling the **create_object** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
+Similar to Redfish object creation, a rest object instance is created by calling the **create_object** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
 
 ::
 
@@ -54,15 +60,11 @@ The create_object method calls the rest_client method (provided by API) which  c
 
 ::
 
-The **rest_client** method returns an instance of the Restful client and takes as parameters iLO hostname/ ip address, user name, password, default rest prefix ('**/rest/v1**'), system bios password (default None), session key(default None), and boolean is_redfish(default false).
-
-Next the rest object's **login** method is called to initiate a rest session. The parameters for the login method are iLO user name, password and login type( default is Basic authentication). For "session" login, a session key is generated through a rest request.
-
-Once the rest object instance is created followed by the session initialization, the rest object is returned. Please remember to call  **logout** method once the session is completed.
 
 
 
-The **redfish_client** method returns an instance of the Redfish client and takes as parameters iLO hostname/ ip address, user name, password, default redfish prefix ('**/redfish/v1**'), system bios password (default None), session key(default None), and boolean is_redfish(default true).
+
+
 
 
 
