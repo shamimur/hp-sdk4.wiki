@@ -69,7 +69,17 @@ Perform first Restful API operation
 This is a very simple request example that shows the basic libraries involved and how to properly form the request. The following example performs a GET operation on the root resource (/rest/v1) using the HP Restful API for iLO. It does an HTTP GET request on the iLO SSL(HTTPS) port (typically 443 but the iLO can be configured to use another port as well). The interface is not available over open HTTP (port 80), so SSL handshake must be used.
 
 
-First create a Rest object as mentioned above in `Create a Rest Object`_ section.
+First create a Rest object as mentioned above in `Create a Rest Object`_ section. 
+
+Next created Rest object's **get** method is called with the root resource (/rest/v1) uri as the parameter. For this simple GET example no additional parameter is required but the Rest object's **put** and **post** method may take request header and body as parameters while **patch** method can take request body as parameter.
+
+::
+
+ rest_response = REST_OBJ.get('/rest/v1')
+
+::
+
+
 
 
 
