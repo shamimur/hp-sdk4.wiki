@@ -1,5 +1,5 @@
 .. image:: hp_logo2.png
-   :width: 12pt
+   :width: 40pt
 
 Frequently Asked Questions
 ==========================
