@@ -1,9 +1,34 @@
-Overall Test Structure
+Overall SDK Structure
 ======================
 
-The best way to learn about the test structure and scripts is to look at the examples in HpRestfulApiExamples.py and HpRedfishApiExamples.py.
+The best way to learn about the SDK structure and scripts is to look at the examples in HpRestfulApiExamples.py and HpRedfishApiExamples.py.
 
 The very first thing that needs to be done for a restful request is to create a rest object.
+
+Create a Redfish Object
+----------------------
+
+A Redfisht Rest object instance in HpRedfishApiExamples.py  is created by calling the **create_object** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
+
+::
+
+   REST_OBJ = create_object(ILO_HOST, ILO_ACCOUNT, ILO_PASSWORD)
+
+::
+
+The create_object method calls the **redfish_client** method (provided by API) which  creates  an instance of Redfish object. 
+
+
+::
+
+  def create_object(host, login_account, login_password):
+      restobj = redfish_client(base_url=host,username=login_account, 
+                               password=login_password, default_prefix='/redfish/v1')  
+      restobj.login(auth="session")
+      return restobj
+
+::
+
 
 Create a Rest Object
 ---------------------
@@ -35,29 +60,7 @@ Next the rest object's **login** method is called to initiate a rest session. Th
 
 Once the rest object instance is created followed by the session initialization, the rest object is returned. Please remember to call  **logout** method once the session is completed.
 
-Create a Redfish Object
----------------------
 
-Just like Rest object,  a Redfisht object instance in HpRedfishApiExamples.py  is created by calling the **create_object** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
-
-::
-
-   REST_OBJ = create_object(ILO_HOST, ILO_ACCOUNT, ILO_PASSWORD)
-
-::
-
-The create_object method calls the **redfish_client** method (provided by API) which  creates  an instance of Redfish object. 
-
-
-::
-
-  def create_object(host, login_account, login_password):
-      restobj = redfish_client(base_url=host,username=login_account, 
-                               password=login_password, default_prefix='/redfish/v1')  
-      restobj.login(auth="session")
-      return restobj
-
-::
 
 The **redfish_client** method returns an instance of the Redfish client and takes as parameters iLO hostname/ ip address, user name, password, default redfish prefix ('**/redfish/v1**'), system bios password (default None), session key(default None), and boolean is_redfish(default true).
 
