@@ -1,7 +1,7 @@
 |hp-logo|
 
 .. |hp-logo| image:: hp_logo2.png
-   :width: 20
+   :width: 10
 
 Frequently Asked Questions
 ==========================
