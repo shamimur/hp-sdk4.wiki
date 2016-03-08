@@ -47,7 +47,7 @@ Similar to Redfish object creation, a rest object instance is created by calling
 
 ::
 
-The create_object method calls the rest_client method (provided by API) which  creates  an instance of rest object. 
+The create_object method calls the **rest_client** method (provided by API) which  creates  an instance of rest object. 
 
 
 ::
