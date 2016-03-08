@@ -39,6 +39,8 @@ Once the rest object instance is created followed by the session initialization,
 Create a Rest Object
 ---------------------
 
+.. _Create a Rest Object:
+
 Similar to Redfish object creation, a rest object instance is created by calling the **create_object** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
 
 ::
@@ -62,10 +64,13 @@ The create_object method calls the **rest_client** method (provided by API) whic
 
 
 
+Perform first Restful API operation
+-----------------------------------
+
+  This is a very simple request example that shows the basic libraries involved and how to properly form the request. The following example performs a GET operation on the root resource (/rest/v1) using the HP Restful API for iLO. It does an HTTP GET request on the iLO SSL(HTTPS) port (typically 443 but the iLO can be configured to use another port as well). The interface is not available over open HTTP (port 80), so SSL handshake must be used.
 
 
-
-
+Frist create a Rest object as mentioned above in create-a-rest-object_ section.
 
 
 
