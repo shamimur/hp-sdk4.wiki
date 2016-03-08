@@ -1,4 +1,5 @@
 .. image:: hp_logo2.png
+   :width: 12
 
 Frequently Asked Questions
 ==========================
