@@ -1,5 +1,7 @@
-.. image:: hp_logo2.png
-   :width: 2
+|hp-logo|
+
+.. |hp-logo| image:: hp_logo2.png
+   :width: 12
 
 Frequently Asked Questions
 ==========================
