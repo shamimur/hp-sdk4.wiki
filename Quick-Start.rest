@@ -139,7 +139,7 @@ Output (formatted using Postman):
 
 
 
-Please look into the `examples <Examples>`_ for more details on how to perform certain iLO tasks through Restful requests using scripts.
+Please look into the `**examples** <Examples>`_ for more details on how to perform certain iLO tasks through Restful requests using scripts.
 
 
 
