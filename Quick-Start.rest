@@ -118,6 +118,8 @@ output:
   | ('content-type', 'application/json; charset=utf-8')
 
  
+.. image:: root_resource.jpg
+   :width: 200
  
 
 
