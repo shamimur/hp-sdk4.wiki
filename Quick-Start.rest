@@ -103,6 +103,8 @@ Print the response header.
 
 output:
 
+.. code-block:: console
+
   |('content-length', '1958')
   |('server', 'HPE-iLO-Server/1.30')
   |('connection', 'keep-alive')
