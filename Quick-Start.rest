@@ -103,7 +103,7 @@ Print the response header.
 
 output:
 
-.. code-block:: console
+.. code-block:: pycon
 
   |('content-length', '1958')
   |('server', 'HPE-iLO-Server/1.30')
