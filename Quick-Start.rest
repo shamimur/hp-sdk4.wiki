@@ -103,17 +103,17 @@ Print the response header.
 
 output:
 
-  ('content-length', '1958')
-  ('server', 'HPE-iLO-Server/1.30')
-  ('connection', 'keep-alive')
-  ('etag', 'W/"E354B800"')
-  ('link', '</rest/v1/SchemaStore/en/ServiceRoot.json>; rel=describedby')
-  ('allow', 'GET, HEAD')
-  ('cache-control', 'no-cache')
-  ('date', 'Wed, 09 Mar 2016 11:53:54 GMT')
-  ('x-frame-options', 'sameorigin')
-  ('x_hp-chrp-service-version', '1.0.3')
-  ('content-type', 'application/json; charset=utf-8')
+  |('content-length', '1958')
+  |('server', 'HPE-iLO-Server/1.30')
+  |('connection', 'keep-alive')
+  |('etag', 'W/"E354B800"')
+  |('link', '</rest/v1/SchemaStore/en/ServiceRoot.json>; rel=describedby')
+  |('allow', 'GET, HEAD')
+  |('cache-control', 'no-cache')
+  |('date', 'Wed, 09 Mar 2016 11:53:54 GMT')
+  |('x-frame-options', 'sameorigin')
+  |('x_hp-chrp-service-version', '1.0.3')
+  |('content-type', 'application/json; charset=utf-8')
 
  
  
