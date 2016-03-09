@@ -117,9 +117,19 @@ output:
   | ('x_hp-chrp-service-version', '1.0.3')
   | ('content-type', 'application/json; charset=utf-8')
 
+Print the response body.
+
+::
+
+ print rest_response.dict
+
+::
+
+Output (formatted using Postman):
+
  
 .. image:: root_res.png
-   :width: 200%
+   :width: 150%
  
 
 
