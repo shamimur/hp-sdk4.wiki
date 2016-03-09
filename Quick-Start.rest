@@ -129,7 +129,7 @@ Output (formatted using Postman):
 
  
 .. image:: root_res.png
-   :height: 150%
+   
  
 
 
