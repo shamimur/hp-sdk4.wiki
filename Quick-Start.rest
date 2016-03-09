@@ -103,8 +103,8 @@ Print the response header.
 
 output:
 
- ('content-length', '1958')
- ('server', 'HPE-iLO-Server/1.30')
+ |('content-length', '1958')
+ |('server', 'HPE-iLO-Server/1.30')
  ('connection', 'keep-alive')
  ('etag', 'W/"E354B800"')
  ('link', '</rest/v1/SchemaStore/en/ServiceRoot.json>; rel=describedby')
