@@ -83,9 +83,13 @@ Print the HTTP GET response status.
 
 ::
 
- print rest_response.status
+ print rest_response.status.
 
 ::
+
+Console output:
+
+ 200
 
 
 
