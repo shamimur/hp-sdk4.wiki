@@ -2,6 +2,6 @@
 * `Overview <Overview>`_
 * `Installation Guide <Installation-Guide>`_
 * `Downloading the Code <Downloading-the-Code>`_
-* `Writing the First Test <Writing-the-First-Test>`_
+* `Quick Start <Quick-Start>`_
 * `Examples <Examples>`_
 * `Frequently Asked Questions <Frequently-Asked-Questions>`_
