@@ -119,7 +119,7 @@ output:
 
  
 .. image:: root_res.png
-   :width: 100%
+   :width: 150%
  
 
 
