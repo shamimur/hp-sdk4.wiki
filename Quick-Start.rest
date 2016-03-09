@@ -96,8 +96,8 @@ Print the response header.
 ::
 
  headers = rest_response.getheaders()
-    for header in headers:
-        print header
+       for header in headers:
+           print header
 
 ::
 
