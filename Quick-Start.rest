@@ -79,6 +79,14 @@ Next created Rest object's **get** method is called with the root resource (/res
 
 ::
 
+Print the HTTP GET response status.
+
+::
+
+ print rest_response.status
+
+::
+
 
 
 
