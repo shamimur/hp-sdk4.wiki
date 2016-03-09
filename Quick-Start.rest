@@ -87,7 +87,7 @@ Print the HTTP GET response status.
 
 ::
 
-Console output:
+Response status:
 
  200
 
@@ -101,7 +101,7 @@ Print the response header.
 
 ::
 
-output:
+Response header:
 
 
 
@@ -125,7 +125,7 @@ Print the response body.
 
 ::
 
-Output (formatted using Postman):
+Response body (formatted using Postman):
 
  
 .. image:: root_res.png
