@@ -1,3 +1,17 @@
+HpRestfulApiExamples.py and HpRedfishAPiExamples.py modules contain few examples for performing different iLO tasks. The following URIs are used in the examples to access the RESTful API.
+
+- /rest/v1                     The root resource.
+- /rest/v1/Systems             The collection of compute nodes.
+- /rest/v1/Chassis             The collection of chassis.
+- /rest/v1/Managers            The collection of management processors (iLO).
+- /rest/v1/Sessions            The Session management API.
+- /rest/v1/Registries          The collection of Registries. 
+- /rest/v1/Schemas             The collection of Schema. Let’s look at some of the links:
+
+
+
+
+
 Examples
 ========
 
