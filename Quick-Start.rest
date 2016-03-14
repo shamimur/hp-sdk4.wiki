@@ -10,7 +10,7 @@ Create a Redfish Object
 
 A Redfish Rest object instance in HpRedfishApiExamples.py  is created by calling the **create_object** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
 
-::
+.. code-block:: python
 
    REST_OBJ = create_object(ILO_HOST, ILO_ACCOUNT, ILO_PASSWORD)
 
@@ -19,7 +19,7 @@ A Redfish Rest object instance in HpRedfishApiExamples.py  is created by calling
 The create_object method calls the **redfish_client** method (provided by API) which  creates  an instance of Redfish object. 
 
 
-::
+.. code-block:: python
 
   def create_object(host, login_account, login_password):
       restobj = redfish_client(base_url=host,username=login_account, 
@@ -42,7 +42,7 @@ Create a Rest Object
 
 Similar to Redfish object creation, a rest object instance is created by calling the **create_object** method with three parameters: ip address, user name and password  of iLO of the target HP Proliant server.
 
-::
+.. code-block:: python
 
    REST_OBJ = create_object(ILO_HOST, ILO_ACCOUNT, ILO_PASSWORD)
 
