@@ -1,11 +1,11 @@
-It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in `Writing the First Test <Writing-the-First-Test>`_ section.
+It is assumed that a rest/redfish object has been created and a login session has been initiated as mentioned in `Quick Start <Quick-Start>`_ section.
 
 Example 27: Set iLO time zone
 =============================
 
 The method **ex27_set_ilo_timezone** takes an instance of rest object , iLO host/ ip address, expected time zone, iLO login user name and iLO login password as arguments. The method only works if iLO is not configured to take the time settings from DHCP v4 or v6.
 
-::
+.. code-block:: python
 
   def ex27_set_ilo_timezone(restobj, host, olson_timezone, login_account, login_password):
 
@@ -13,7 +13,7 @@ The method **ex27_set_ilo_timezone** takes an instance of rest object , iLO host
 
 The **collection** method is a generator function that returns collection members. In this example, the collection uri passed as an argument to collection() method is '/rest/v1/Managers' and it yields the inline items if present else yields the member links for each manager in the systems collection at /rest/v1/Managers. 
 
-::
+.. code-block:: python
 
 
      for status, headers, manager, memberuri in collection(restobj, host,'/rest/v1/Managers', 
@@ -23,7 +23,7 @@ The **collection** method is a generator function that returns collection member
 
 Expected manager type is verified against  version 0 and 1 as version 1.0 will release soon.
 
-::
+.. code-block:: python
 
            assert (get_type(manager) == 'Manager.0' or get_type(manager) == 'Manager.1')
 
@@ -31,7 +31,7 @@ Expected manager type is verified against  version 0 and 1 as version 1.0 will r
 
 For each manager in the collection get the DateTimeService collection.
 
-::
+.. code-block:: python
 
   status, headers, datetime = rest_get( restobj, manager['Oem']['Hp']['links']
                                         ['DateTimeService']['href'], None)
@@ -41,7 +41,7 @@ For each manager in the collection get the DateTimeService collection.
 
 Find the time zone  requested and update the time zone through a PATCH request.
 
-::
+.. code-block:: python
 
   for timezone in datetime['TimeZoneList']:
             if timezone['Name'].startswith(olson_timezone):
